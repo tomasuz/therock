@@ -1,0 +1,21 @@
+From: Christian Bayle <bayle@debian.org>
+Date: Fri, 1 May 2026 23:25:01 +0200
+Subject: Fix CPackComponent
+
+Forwarded: not-needed
+---
+ .../cmake/rocprofiler_register_config_packaging.cmake                    | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/rocm-systems/projects/rocprofiler-register/cmake/rocprofiler_register_config_packaging.cmake b/rocm-systems/projects/rocprofiler-register/cmake/rocprofiler_register_config_packaging.cmake
+index 6e4fec2..c58ccd7 100644
+--- a/rocm-systems/projects/rocprofiler-register/cmake/rocprofiler_register_config_packaging.cmake
++++ b/rocm-systems/projects/rocprofiler-register/cmake/rocprofiler_register_config_packaging.cmake
+@@ -79,6 +79,7 @@ else()
+     set(CPACK_RPM_PACKAGE_REQUIRES "")
+ endif()
+ 
++include(CPackComponent)
+ foreach(COMPONENT_GROUP ${ROCPROFILER_REGISTER_COMPONENT_GROUPS})
+     set(_SEP "${COMPONENT_SEP_${COMPONENT_GROUP}}")
+     set(_DEP "${COMPONENT_DEP_${COMPONENT_GROUP}}")

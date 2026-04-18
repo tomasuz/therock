@@ -1,0 +1,1205 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Source: https://github.com/rocm/therock
+Files-Excluded: base/rocm-kpack/test_assets/bundled_binaries/*
+ base/rocm-kpack/test_assets/ccob/ccob_gfx942_sample*.co
+Files-Excluded-rocm-systems: */shared/kpack/test_assets/bundled_binaries/*
+ */shared/kpack/test_assets/ccob/ccob_gfx942_sample*.co
+ */shared/kpack/test_assets/bundled_binaries/*
+ */projects/hip-tests/catch/unit/rtc/RtcConfig.json
+ */projects/rocprofiler-systems/external/timemory/external/perfetto/ui/src/gen
+Upstream-Name: therock
+Upstream-Contact: <preferred name and address to reach the upstream project>
+
+Files:
+ *
+Copyright:
+ 2017-2026, Advanced Micro Devices, Inc.
+License: Expat
+
+Files:
+ base/half/*
+Copyright:
+ 2012-2021, Christian Rau <rauy@users.sourceforge.net>
+License: Expat
+
+Files:
+ rocm-systems/*
+ CMakeLists.txt
+Copyright:
+ 2017-2026, Advanced Micro Devices, Inc.
+License: Expat
+Comment:
+ Separate project, but also an upstream git submodule
+ 
+Files:
+ rocm-systems/projects/rocm-smi-lib/cmake_modules/utils.cmake
+ rocm-systems/projects/rocm-smi-lib/oam/src/oamConfig.in
+ rocm-systems/projects/rocm-smi-lib/rocm_smi/docs/ROCm_SMI_Manual.pdf
+ rocm-systems/projects/rocm-smi-lib/rocm_smi/example/*
+ rocm-systems/projects/rocm-smi-lib/tests/*
+ rocm-systems/projects/rocm-smi-lib/include/rocm_smi/rocm_smi_common.h
+ rocm-systems/projects/rocm-smi-lib/include/rocm_smi/rocm_smi_counters.h
+ rocm-systems/projects/rocm-smi-lib/include/rocm_smi/rocm_smi_device.h
+ rocm-systems/projects/rocm-smi-lib/include/rocm_smi/rocm_smi_exception.h
+ rocm-systems/projects/rocm-smi-lib/include/rocm_smi/rocm_smi.h
+ rocm-systems/projects/rocm-smi-lib/include/rocm_smi/rocm_smi_io_link.h
+ rocm-systems/projects/rocm-smi-lib/include/rocm_smi/rocm_smi_kfd.h
+ rocm-systems/projects/rocm-smi-lib/include/rocm_smi/rocm_smi_logger.h
+ rocm-systems/projects/rocm-smi-lib/include/rocm_smi/rocm_smi_main.h
+ rocm-systems/projects/rocm-smi-lib/include/rocm_smi/rocm_smi_monitor.h
+ rocm-systems/projects/rocm-smi-lib/include/rocm_smi/rocm_smi_power_mon.h
+ rocm-systems/projects/rocm-smi-lib/include/rocm_smi/rocm_smi_properties.h
+ rocm-systems/projects/rocm-smi-lib/include/rocm_smi/rocm_smi_utils.h
+ rocm-systems/projects/rocm-smi-lib/src/rocm_smi64Config.in
+ rocm-systems/projects/rocm-smi-lib/src/rocm_smi.cc
+ rocm-systems/projects/rocm-smi-lib/src/rocm_smi_counters.cc
+ rocm-systems/projects/rocm-smi-lib/src/rocm_smi_device.cc
+ rocm-systems/projects/rocm-smi-lib/src/rocm_smi_io_link.cc
+ rocm-systems/projects/rocm-smi-lib/src/rocm_smi_kfd.cc
+ rocm-systems/projects/rocm-smi-lib/src/rocm_smi_logger.cc
+ rocm-systems/projects/rocm-smi-lib/src/rocm_smi_main.cc
+ rocm-systems/projects/rocm-smi-lib/src/rocm_smi_monitor.cc
+ rocm-systems/projects/rocm-smi-lib/src/rocm_smi_power_mon.cc
+ rocm-systems/projects/rocm-smi-lib/src/rocm_smi_properties.cc
+ rocm-systems/projects/rocm-smi-lib/src/rocm_smi_utils.cc
+Copyright: 2014-2024, Advanced Micro Devices, Inc.
+License: NCSA
+Comment:
+ The documentation is accompanied by a confusing disclaimer which has been
+ modified upstream at least once[1] as it could be interpreted as legally
+ binding otherwise.
+ .
+ [1]: https://github.com/RadeonOpenCompute/rocm_smi_lib/issues/97
+
+Files:
+ rocm-systems/projects/rocr-runtime/CMakeLists.txt
+ rocm-systems/projects/rocr-runtime/cmake_modules/utils.cmake
+ rocm-systems/projects/rocr-runtime/DEBIAN/Binary/postinst.in
+ rocm-systems/projects/rocr-runtime/DEBIAN/Binary/prerm.in
+ rocm-systems/projects/rocr-runtime/DEBIAN/Dev/postinst.in
+ rocm-systems/projects/rocr-runtime/DEBIAN/Dev/prerm.in
+ rocm-systems/projects/rocr-runtime/libhsakmt/cmake_modules/utils.cmake
+ rocm-systems/projects/rocr-runtime/libhsakmt/include/impl/registers.h
+ rocm-systems/projects/rocr-runtime/libhsakmt/include/impl/wddm/device.h
+ rocm-systems/projects/rocr-runtime/libhsakmt/include/impl/wddm/gpu_memory.h
+ rocm-systems/projects/rocr-runtime/libhsakmt/include/impl/wddm/queue.h
+ rocm-systems/projects/rocr-runtime/libhsakmt/include/impl/wddm/status.h
+ rocm-systems/projects/rocr-runtime/libhsakmt/include/impl/wddm/thunks.h
+ rocm-systems/projects/rocr-runtime/libhsakmt/include/impl/wddm/types.h
+ rocm-systems/projects/rocr-runtime/libhsakmt/include/impl/wddm/wddm_types.h
+ rocm-systems/projects/rocr-runtime/libhsakmt/src/dxg/libdrm.cpp
+ rocm-systems/projects/rocr-runtime/libhsakmt/src/dxg/wddm/device.cpp
+ rocm-systems/projects/rocr-runtime/libhsakmt/src/dxg/wddm/queue.cpp
+ rocm-systems/projects/rocr-runtime/libhsakmt/tests/kfdtest/src/Assemble.cpp
+ rocm-systems/projects/rocr-runtime/libhsakmt/tests/kfdtest/src/Assemble.hpp
+ rocm-systems/projects/rocr-runtime/LICENSE.txt
+ rocm-systems/projects/rocr-runtime/rocrtst/common/base_rocr.cc
+ rocm-systems/projects/rocr-runtime/rocrtst/common/base_rocr.h
+ rocm-systems/projects/rocr-runtime/rocrtst/common/base_rocr_utils.cc
+ rocm-systems/projects/rocr-runtime/rocrtst/common/base_rocr_utils.h
+ rocm-systems/projects/rocr-runtime/rocrtst/common/common.cc
+ rocm-systems/projects/rocr-runtime/rocrtst/common/common.h
+ rocm-systems/projects/rocr-runtime/rocrtst/common/concurrent_utils.cc
+ rocm-systems/projects/rocr-runtime/rocrtst/common/concurrent_utils.h
+ rocm-systems/projects/rocr-runtime/rocrtst/common/helper_funcs.cc
+ rocm-systems/projects/rocr-runtime/rocrtst/common/helper_funcs.h
+ rocm-systems/projects/rocr-runtime/rocrtst/common/hsatimer.cc
+ rocm-systems/projects/rocr-runtime/rocrtst/common/hsatimer.h
+ rocm-systems/projects/rocr-runtime/rocrtst/common/os.cc
+ rocm-systems/projects/rocr-runtime/rocrtst/common/os.h
+ rocm-systems/projects/rocr-runtime/rocrtst/common/rocr.cc
+ rocm-systems/projects/rocr-runtime/rocrtst/common/rocr.h
+ rocm-systems/projects/rocr-runtime/rocrtst/Kernels/binary_search_kernel.cl
+ rocm-systems/projects/rocr-runtime/rocrtst/samples/async_mem_copy/async_mem_copy.cc
+ rocm-systems/projects/rocr-runtime/rocrtst/samples/binary_search/binary_search.cc
+ rocm-systems/projects/rocr-runtime/rocrtst/samples/binary_search/binary_search_kernels.cl
+ rocm-systems/projects/rocr-runtime/rocrtst/samples/ipc/ipc.cc
+ rocm-systems/projects/rocr-runtime/rocrtst/samples/rocrinfo/rocrinfo.cc
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/functional/agent_props.cc
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/functional/agent_props.h
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/functional/aql_barrier_bit.cc
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/functional/aql_barrier_bit.h
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/functional/concurrent_init.cc
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/functional/concurrent_init.h
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/functional/concurrent_init_shutdown.cc
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/functional/concurrent_init_shutdown.h
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/functional/concurrent_shutdown.cc
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/functional/concurrent_shutdown.h
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/functional/cu_masking.cc
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/functional/cu_masking.h
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/functional/deallocation_notifier.cc
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/functional/deallocation_notifier.h
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/functional/debug_basic.cc
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/functional/debug_basic.h
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/functional/ipc.cc
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/functional/ipc.h
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/functional/memory_access.cc
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/functional/memory_access.h
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/functional/memory_alignment.cc
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/functional/memory_alignment.h
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/functional/memory_allocation.cc
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/functional/memory_allocation.h
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/functional/memory_atomics.cc
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/functional/memory_atomics.h
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/functional/memory_basic.cc
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/functional/memory_basic.h
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/functional/reference_count.cc
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/functional/reference_count.h
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/functional/signal_concurrent.cc
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/functional/signal_concurrent.h
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/functional/signal_kernel.cc
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/functional/signal_kernel.h
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/functional/svm_memory.cc
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/functional/svm_memory.h
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/functional/virtual_memory.cc
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/functional/virtual_memory.h
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/negative/memory_allocate_negative_tests.cc
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/negative/memory_allocate_negative_tests.h
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/negative/queue_validation.cc
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/negative/queue_validation.h
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/performance/dispatch_time.cc
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/performance/dispatch_time.h
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/performance/enqueueLatency.cc
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/performance/enqueueLatency.h
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/performance/memory_async_copy.cc
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/performance/memory_async_copy.h
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/performance/memory_async_copy_numa.cc
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/performance/memory_async_copy_numa.h
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/stress/memory_concurrent_tests.cc
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/stress/memory_concurrent_tests.h
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/stress/queue_write_index_concurrent_tests.cc
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/stress/queue_write_index_concurrent_tests.h
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/test_common/kernels/atomicOperations_kernels.cl
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/test_common/kernels/dispatch_time_kernels.cl
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/test_common/kernels/gpuReadWrite_kernels.cl
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/test_common/kernels/groupMemoryDynamic_kernels.cl
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/test_common/kernels/signal_operations.cl
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/test_common/kernels/test_case_template_kernels.cl
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/test_common/kernels/vector_copy_kernel.cl
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/test_common/main.cc
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/test_common/main.h
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/test_common/test_base.cc
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/test_common/test_base.h
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/test_common/test_case_template.cc
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/test_common/test_case_template.h
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/test_common/test_common.cc
+ rocm-systems/projects/rocr-runtime/rocrtst/suites/test_common/test_common.h
+ rocm-systems/projects/rocr-runtime/RPM/Binary/post.in
+ rocm-systems/projects/rocr-runtime/RPM/Binary/postun.in
+ rocm-systems/projects/rocr-runtime/RPM/Dev/post.in
+ rocm-systems/projects/rocr-runtime/RPM/Dev/postun.in
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/CMakeLists.txt
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/cmake_modules/hsa_common.cmake
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/cmake_modules/utils.cmake
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/common/hsa_table_interface.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/common/shared.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/driver/driver.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/driver/kfd/amd_kfd_driver.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/driver/virtio/amd_kfd_virtio_driver.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/driver/xdna/amd_xdna_driver.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/driver/xdna/uapi/amdxdna_accel.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/inc/agent.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/inc/amd_aie_agent.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/inc/amd_aie_aql_queue.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/inc/amd_aql_queue.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/inc/amd_available_drivers.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/inc/amd_blit_kernel.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/inc/amd_blit_sdma.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/inc/amd_blit_shaders.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/inc/amd_core_dump.hpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/inc/amd_cpu_agent.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/inc/amd_elf_image.hpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/inc/amd_filter_device.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/inc/amd_gpu_agent.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/inc/amd_gpu_pm4.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/inc/amd_hsa_code.hpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/inc/amd_hsa_loader.hpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/inc/amd_kfd_driver.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/inc/amd_loader_context.hpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/inc/amd_memory_region.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/inc/amd_topology.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/inc/amd_trap_handler_v1.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/inc/amd_virtio_driver.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/inc/amd_xdna_driver.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/inc/blit.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/inc/cache.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/inc/checked.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/inc/default_signal.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/inc/driver.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/inc/exceptions.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/inc/host_queue.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/inc/hsa_api_trace_int.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/inc/hsa_ext_amd_impl.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/inc/hsa_ext_interface.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/inc/hsa_internal.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/inc/hsa_table_interface.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/inc/hsa_ven_amd_loader_impl.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/inc/intercept_queue.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/inc/interrupt_signal.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/inc/ipc_signal.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/inc/isa.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/inc/memory_region.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/inc/queue.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/inc/registers.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/inc/runtime.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/inc/scratch_cache.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/inc/sdma_registers.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/inc/signal.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/inc/svm_profiler.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/inc/thunk_loader.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/amd_aie_agent.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/amd_aie_aql_queue.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/amd_aql_queue.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/amd_blit_kernel.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/amd_blit_sdma.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/amd_cpu_agent.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/amd_filter_device.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/amd_gpu_agent.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/amd_hsa_loader.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/amd_loader_context.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/amd_memory_region.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/amd_topology.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/blit_shaders/blit_copyAligned.s
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/blit_shaders/blit_copyMisaligned.s
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/blit_shaders/blit_fill.s
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/blit_shaders/CMakeLists.txt
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/blit_shaders/create_blit_shader_header.sh
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/cache.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/default_signal.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/host_queue.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/hsa_api_trace.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/hsa.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/hsa_ext_amd.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/hsa_ext_interface.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/hsa_ven_amd_loader.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/intercept_queue.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/interrupt_signal.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/ipc_signal.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/isa.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/queue.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/runtime.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/signal.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/svm_profiler.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/thunk_loader.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/trap_handler/CMakeLists.txt
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/trap_handler/create_trap_handler_header.sh
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/trap_handler/trap_handler_gfx12.s
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/trap_handler/trap_handler.s
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/util/atomic_helpers.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/util/flag.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/util/flag.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/util/lazy_ptr.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/util/lnx/os_linux.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/util/locks.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/util/memory.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/util/os.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/util/simple_heap.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/util/small_heap.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/util/small_heap.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/util/timer.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/util/timer.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/util/utils.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/util/win/os_win.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/hsa-runtime64-config.cmake.in
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/image/blit_kernel.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/image/blit_kernel.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/image/blit_object_gfx7xx.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/image/blit_object_gfx8xx.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/image/blit_object_gfx9xx.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/image/blit_src/CMakeLists.txt
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/image/blit_src/create_hsaco_ascii_file.sh
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/image/blit_src/imageblit_kernels.cl
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/image/device_info.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/image/device_info.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/image/hsa_ext_image.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/image/image_lut_gfx11.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/image/image_lut_gfx11.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/image/image_lut.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/image/image_lut_kv.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/image/image_lut_kv.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/image/image_manager_ai.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/image/image_manager_ai.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/image/image_manager.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/image/image_manager_gfx11.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/image/image_manager_gfx11.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/image/image_manager_gfx12.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/image/image_manager_gfx12.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/image/image_manager.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/image/image_manager_kv.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/image/image_manager_kv.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/image/image_manager_nv.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/image/image_manager_nv.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/image/image_runtime.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/image/image_runtime.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/image/inc/hsa_ext_image_impl.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/image/resource_ai.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/image/resource_gfx11.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/image/resource_gfx12.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/image/resource.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/image/resource_kv.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/image/resource_nv.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/image/util.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/inc/amd_hsa_common.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/inc/amd_hsa_elf.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/inc/amd_hsa_kernel_code.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/inc/amd_hsa_queue.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/inc/amd_hsa_signal.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/inc/Brig.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/inc/hsa_api_trace.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/inc/hsa_api_trace_version.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/inc/hsa_ext_amd.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/inc/hsa_ext_finalize.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/inc/hsa_ext_image.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/inc/hsa.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/inc/hsa_ven_amd_aqlprofile.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/inc/hsa_ven_amd_loader.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/inc/hsa_ven_amd_pc_sampling.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/libamdhsacode/amd_elf_image.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/libamdhsacode/amd_hsa_code.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/libamdhsacode/amd_hsa_code_util.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/libamdhsacode/amd_hsa_code_util.hpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/libamdhsacode/amd_hsa_locks.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/libamdhsacode/amd_hsa_locks.hpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/libamdhsacode/amd_options.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/libamdhsacode/amd_options.hpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/libamdhsacode/lnx/amd_core_dump.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/libamdhsacode/win32/amd_core_dump.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/LICENSE.md
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/loader/AMDHSAKernelDescriptor.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/loader/executable.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/loader/executable.hpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/pcs/hsa_ven_amd_pc_sampling.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/pcs/inc/hsa_ven_amd_pc_sampling_impl.h
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/pcs/pcs_runtime.cpp
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/pcs/pcs_runtime.h
+ rocm-systems/projects/rocr-runtime/runtime/packages/hsa-ext-rocr-dev/CMakeLists.txt
+ rocm-systems/projects/rocr-runtime/runtime/packages/hsa-ext-rocr-dev/Old*txt
+ rocm-systems/projects/rocr-runtime/runtime/packages/rocr_tools_legacy/CMakeLists.txt
+Copyright: 2014-2024, Advanced Micro Devices, Inc.
+License: NCSA
+
+Files:
+ rocm-systems/projects/rdc/cmake_modules/utils.cmake
+ rocm-systems/projects/rdc/include/rdc_modules/kernels/binary_search_kernels.cl
+ rocm-systems/projects/rdc/rdc_libs/rdc_modules/kernels/binary_search_kernels.cl
+ rocm-systems/projects/rdc/rdc_libs/rdc_modules/kernels/gpuReadWrite_kernels.cl
+ rocm-systems/projects/rdc/tests/rdc_tests/test_utils.cc
+ rocm-systems/projects/rdc/tests/rdc_tests/test_utils.h
+ rocm-systems/projects/rdc/tools/run_github_actions_locally.sh
+ rocm-systems/projects/rocminfo/cmake_modules/utils.cmake
+ rocm-systems/projects/rocminfo/License.txt
+ rocm-systems/projects/rocminfo/rocminfo.cc
+ rocm-systems/projects/rocr-debug-agent/CMakeLists.txt
+ rocm-systems/projects/rocr-debug-agent/LICENSE.txt
+ rocm-systems/projects/rocr-debug-agent/src/code_object.cpp
+ rocm-systems/projects/rocr-debug-agent/src/code_object.h
+ rocm-systems/projects/rocr-debug-agent/src/debug_agent.cpp
+ rocm-systems/projects/rocr-debug-agent/src/debug.h
+ rocm-systems/projects/rocr-debug-agent/src/logging.cpp
+ rocm-systems/projects/rocr-debug-agent/src/logging.h
+ rocm-systems/projects/rocr-debug-agent/test/CMakeLists.txt
+ rocm-systems/projects/rocr-debug-agent/test/debug_agent_test.cpp
+ rocm-systems/projects/rocr-debug-agent/test/print_all_waves.cpp
+ rocm-systems/projects/rocr-debug-agent/test/save_code_objects.cpp
+ rocm-systems/projects/rocr-debug-agent/test/sigquit.cpp
+ rocm-systems/projects/rocr-debug-agent/test/snapshot_objfile_on_load.cpp
+ rocm-systems/projects/rocr-debug-agent/test/util.h
+ rocm-systems/projects/rocr-debug-agent/test/vector_add_assert_trap.cpp
+ rocm-systems/projects/rocr-debug-agent/test/vector_add_assert_trap_no_debug_info.cpp
+ rocm-systems/projects/rocr-debug-agent/test/vector_add_memory_fault.cpp
+ rocm-systems/projects/rocr-debug-agent/test/vector_add_normal.cpp
+ rocm-systems/shared/amdgpu-windows-interop/sc/HSAIL/ext/libamdhsacode/amd_elf_image.cpp
+ rocm-systems/shared/amdgpu-windows-interop/sc/HSAIL/ext/libamdhsacode/amd_hsa_code.cpp
+ rocm-systems/shared/amdgpu-windows-interop/sc/HSAIL/ext/libamdhsacode/amd_hsa_code_util.cpp
+ rocm-systems/shared/amdgpu-windows-interop/sc/HSAIL/ext/libamdhsacode/amd_hsa_code_util.hpp
+ rocm-systems/shared/amdgpu-windows-interop/sc/HSAIL/ext/libamdhsacode/amd_hsa_locks.cpp
+ rocm-systems/shared/amdgpu-windows-interop/sc/HSAIL/ext/libamdhsacode/amd_hsa_locks.hpp
+ rocm-systems/shared/amdgpu-windows-interop/sc/HSAIL/ext/libamdhsacode/amd_options.cpp
+ rocm-systems/shared/amdgpu-windows-interop/sc/HSAIL/ext/libamdhsacode/amd_options.hpp
+ rocm-systems/shared/amdgpu-windows-interop/sc/HSAIL/ext/loader/AMDHSAKernelDescriptor.h
+ rocm-systems/shared/amdgpu-windows-interop/sc/HSAIL/ext/loader/executable.cpp
+ rocm-systems/shared/amdgpu-windows-interop/sc/HSAIL/ext/loader/executable.hpp
+ rocm-systems/shared/amdgpu-windows-interop/sc/HSAIL/ext/loader/loaders.cpp
+ rocm-systems/shared/amdgpu-windows-interop/sc/HSAIL/ext/loader/loaders.hpp
+ rocm-systems/shared/amdgpu-windows-interop/sc/HSAIL/hsail-tools/libHSAIL/Brig.h
+ rocm-systems/shared/amdgpu-windows-interop/sc/HSAIL/include/amd_elf_image.hpp
+ rocm-systems/shared/amdgpu-windows-interop/sc/HSAIL/include/amd_hsa_code.hpp
+ rocm-systems/shared/amdgpu-windows-interop/sc/HSAIL/include/amd_hsa_common.h
+ rocm-systems/shared/amdgpu-windows-interop/sc/HSAIL/include/amd_hsa_elf.h
+ rocm-systems/shared/amdgpu-windows-interop/sc/HSAIL/include/amd_hsa_kernel_code.h
+ rocm-systems/shared/amdgpu-windows-interop/sc/HSAIL/include/amd_hsa_loader.hpp
+ rocm-systems/shared/amdgpu-windows-interop/sc/HSAIL/include/amd_hsa_queue.h
+ rocm-systems/shared/amdgpu-windows-interop/sc/HSAIL/include/amd_hsa_signal.h
+ rocm-systems/shared/amdgpu-windows-interop/sc/HSAIL/include/hsa_ext_finalize.h
+ rocm-systems/shared/amdgpu-windows-interop/sc/HSAIL/include/hsa_ext_image.h
+ rocm-systems/shared/amdgpu-windows-interop/sc/HSAIL/include/hsa.h
+ rocm-systems/shared/amdgpu-windows-interop/sc/HSAIL/include/hsa_ven_amd_loader.h
+Copyright: 2014-2024, Advanced Micro Devices, Inc.
+License: NCSA
+ 
+Files:
+ rocm-systems/projects/rocshmem/src/memory/dlmalloc.cpp
+Copyright:
+ 2023 Doug Lea
+ 2023 Advanced Micro Devices, Inc. All rights reserved
+License: Expat or MIT-0
+Comment: Dual licensed. Recipient may use under either license.
+
+Files:
+ dockerfiles/install_awscli.sh
+ dockerfiles/install_ccache.sh
+ dockerfiles/install_cmake.sh
+ dockerfiles/install_googletest.sh
+ dockerfiles/install_ninja.sh
+ rocm-systems/projects/rocprofiler/plugin/json/json/LICENSES/Apache-2.0.txt
+ rocm-systems/projects/rocprofiler-sdk/source/include/rocprofiler-sdk/ompt/omp-tools.h
+ rocm-systems/projects/rocr-runtime/clang-format-diff.py
+Copyright: 2014-2024, Advanced Micro Devices, Inc.
+License: Apache-2.0
+
+Files:
+ rocm-systems/projects/rocr-runtime/libhsakmt/src/rbtree.c
+ rocm-systems/projects/rocr-runtime/libhsakmt/src/rbtree.h
+ rocm-systems/projects/rocr-runtime/samples/common/helper_funcs.cpp
+ rocm-systems/projects/rocr-runtime/samples/common/helper_funcs.hpp
+Copyright: 2014-2024, Advanced Micro Devices, Inc.
+License: BSD-2-clause
+
+Files:
+ rocm-systems/projects/rocr-runtime/libhsakmt/LICENSE.md
+Copyright: 2014-2024, Advanced Micro Devices, Inc.
+License: BSD-2-clause or Expat
+Comment: Dual licensed. Recipient may use under either license.
+
+Files:
+ rocm-systems/projects/rocshmem/src/gda/bnxt/bnxt_re_dv.h
+ rocm-systems/projects/rocshmem/src/gda/bnxt/bnxt_re_hsi.h
+Copyright: 2014-2024, Advanced Micro Devices, Inc.
+License: BSD-2-clause or GPL-2
+Comment: Dual licensed. Recipient may use under either license.
+
+Files:
+ build_tools/third_party/s3_management/manage.py
+ build_tools/third_party/s3_management/update_dependencies.py
+ rocm-systems/projects/rocr-runtime/libhsakmt/tests/kfdtest/gtest-1.6.0/gtest-all.cpp
+ rocm-systems/projects/rocr-runtime/libhsakmt/tests/kfdtest/gtest-1.6.0/gtest/gtest.h
+Copyright: 2014-2024, Advanced Micro Devices, Inc.
+License: BSD-3-clause
+
+Files:
+ rocm-systems/projects/amdsmi/include/amd_smi/impl/amd_hsmp.h
+ rocm-systems/projects/rocr-runtime/libhsakmt/include/hsakmt/linux/udmabuf.h
+ rocm-systems/projects/rocshmem/src/gda/ibv_core.hpp
+ rocm-systems/projects/rocshmem/src/gda/ionic/ionic_dv.h
+ rocm-systems/projects/rocshmem/src/gda/ionic/ionic_fw.h
+ rocm-systems/projects/rocshmem/src/gda/mlx5/mlx5dv.h
+Copyright: 2014-2024, Advanced Micro Devices, Inc.
+License: GPL-2
+
+Files:
+ rocm-systems/projects/rocprofiler-sdk/source/lib/rocprofiler-sdk/counters/parser/parser.cpp
+ rocm-systems/projects/rocprofiler-sdk/source/lib/rocprofiler-sdk/counters/parser/parser.h
+Copyright: 2014-2024, Advanced Micro Devices, Inc.
+License: GPL-3+ with Bison-2.2 exception
+
+Files:
+ rocm-systems/projects/rocm-smi-lib/include/rocm_smi/kfd_ioctl.h
+ rocm-systems/projects/rocm-smi-lib/include/rocm_smi/rocm_smi_lib_loader.h
+ rocm-systems/projects/rocm-smi-lib/src/rocm_smi_lib_loader.cc
+Copyright: 2014-2024, Advanced Micro Devices, Inc
+License: Expat
+
+Files:
+ rocm-systems/projects/rocm-smi-lib/include/rocm_smi/amdgpu_drm.h
+Copyright: 2000, Precision Insight, Inc., Cedar Park, Texas
+           2000, VA Linux Systems, Inc., Fremont, California.
+           2002, Tungsten Graphics, Inc., Cedar Park, Texas.
+           2000, Precision Insight, Inc., Cedar Park, Texas.
+           2014, Advanced Micro Devices, Inc.
+License: Expat
+Comment: This appears to be a near-exact copy of the libdrm/amdgpu_drm.h
+ header provided by libdrm-dev.
+
+Files:
+ rocm-systems/projects/rocm-smi-lib/tests/rocm_smi_test/gtest/*
+ rocm-systems/projects/rocr-runtime/rocrtst/gtest/*
+ rocm-systems/projects/rocr-runtime/rocrtst/thirdparty/*
+ rocm-systems/projects/rocr-runtime/runtime/cmake_modules/FindLibElf.cmake
+ rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/cmake_modules/FindLibElf.cmake
+Copyright: 2003-2018, Google Inc
+License: BSD-3-clause
+
+Files:
+ rocm-systems/projects/rocm-smi-lib/third_party/shared_mutex/*
+Copyright: 2018, Oleg Yamnikov
+License: Expat
+
+Files:
+ rocm-systems/shared/amdgpu-windows-interop/pal/shared/metrohash/*
+Copyright: 2015-2018 J. Andrew Rogers
+License: Apache-2.0
+
+Files:
+ rocm-systems/projects/rocprofiler/src/util/hsa_rsrc_factory.cpp
+ rocm-systems/projects/rocprofiler/src/util/hsa_rsrc_factory.h
+ rocm-systems/projects/rocprofiler/tests-v2/featuretests/profiler/apps/histogram.cpp
+ rocm-systems/projects/rocprofiler/tests-v2/featuretests/profiler/apps/histogram.hpp
+ rocm-systems/projects/rocprofiler/tests-v2/featuretests/profiler/apps/transpose.cpp
+ rocm-systems/projects/rocprofiler/test/util/hsa_rsrc_factory.cpp
+ rocm-systems/projects/rocprofiler/test/util/hsa_rsrc_factory.h
+ rocm-systems/projects/rocprofiler/test/ocl/SimpleConvolution_Kernels.cl
+Copyright: 2017-2026, Advanced Micro Devices, Inc.
+License: BSD-2-clause
+
+Files:
+ rocm-systems/projects/rocprofiler/tests-v2/featuretests/profiler/apps/async_mem_copy.cpp
+Copyright: 2017-2026, Advanced Micro Devices, Inc.
+License: NCSA
+
+Files:
+ rocm-systems/projects/hip-tests/catch/unit/math/math_special_values.hh
+ rocm-systems/projects/hip-tests/catch/unit/memory/hipSVMCommon.h
+ rocm-systems/projects/hip-tests/catch/unit/memory/hipSVMTestByteGranularity.cpp
+ rocm-systems/projects/hip-tests/catch/unit/memory/hipSVMTestFineGrainMemoryConsistency.cpp
+ rocm-systems/projects/hip-tests/catch/unit/memory/hipSVMTestFineGrainSyncBuffers.cpp
+ rocm-systems/projects/hip-tests/catch/unit/memory/hipSVMTestSharedAddressSpaceFineGrain.cpp
+Copyright: 2017-2026, Advanced Micro Devices, Inc.
+License: Apache-2.0
+
+Files:
+ rocm-systems/projects/hip-tests/catch/external/*
+Copyright: 2017-2026, Advanced Micro Devices, Inc.
+License: BSD-2-clause
+
+Files:
+ rocm-systems/projects/rocprofiler-systems/source/python/cmake/Modules/FindPyBind11Python.cmake
+ rocm-systems/projects/rocprofiler-systems/examples/shmem/shmem_pingpong.c
+Copyright: 2017-2026, Advanced Micro Devices, Inc.
+License: BSD-3-clause
+
+Files:
+ rocm-systems/projects/rocprofiler-systems/source/python/gui/source/assets/fonts/opensans/*
+Copyright: 2017-2026, Advanced Micro Devices, Inc.
+License: Apache-2.0
+
+Files:
+ rocm-systems/projects/rocprofiler-systems/source/lib/rocprof-sys/library/amd_smi.cpp
+ rocm-systems/projects/rocprofiler-systems/source/lib/rocprof-sys/library/amd_smi.hpp
+Copyright: 2017-2026, Advanced Micro Devices, Inc.
+License: NCSA
+
+Files:
+ rocm-systems/projects/rocprofiler-systems/scripts/update-license.sh
+Copyright: 2017-2026, Advanced Micro Devices, Inc.
+License: Expat or NCSA
+Comment: Dual licensed. Recipient may use under either license.
+
+Files:
+ rocm-systems/projects/rocprofiler-systems/source/lib/rocprof-sys-rt/*
+Copyright: 2017-2026, Advanced Micro Devices, Inc.
+License: LGPL-2.1+
+
+Files:
+ rocm-systems/projects/rocprofiler-systems/source/python/gui/source/assets/fonts/librebaskerville/*
+Copyright: 2017-2026, Advanced Micro Devices, Inc.
+License: OFL-1.1
+
+Files:
+ rocm-systems/projects/rocprofiler-compute/*
+Copyright: 2017-2026, Advanced Micro Devices, Inc.
+License: Expat
+
+Files:
+ rocm-systems/projects/rocprofiler-compute/src/rocprof_compute_analyze/assets/*
+Copyright: 2017-2026, Advanced Micro Devices, Inc.
+License: Apache-2.0
+
+Files:
+ rocm-systems/projects/rocprofiler-compute/src/rocprof_compute_analyze/assets/fonts/librebaskerville/*
+Copyright: 2017-2026, Advanced Micro Devices, Inc.
+License: OFL-1.1
+
+Files:
+ rocm-systems/projects/rccl/*
+Copyright:
+ 2019-2022, Advanced Micro Devices, Inc.
+ 2015-2022, NVIDIA CORPORATION.
+License: Expat
+
+Files:
+ rocm-systems/projects/rccl/LICENSE.txt
+ rocm-systems/projects/rccl/NOTICES.txt
+Copyright: 2008-2015, The Khronos Group Inc.
+License: BSD-3-clause or Expat
+Comment: Dual licensed. Recipient may use under either license.
+
+Files:
+ rocm-systems/projects/rccl/docs/*
+ rocm-systems/projects/rccl/test/*
+ rocm-systems/projects/rccl/tools/*
+Copyright: 2019-2023, Advanced Micro Devices, Inc.
+License: Expat
+
+Files:
+ rocm-systems/projects/rccl/ext-net/*
+ rocm-systems/projects/rccl/pkg/*
+Copyright: 2015-2022, NVIDIA CORPORATION.
+License: BSD-3-Clause-Nvidia
+
+Files:
+ rocm-systems/projects/rccl/docs/attributions.rst
+ rocm-systems/projects/rccl-tests/LICENSE.txt
+ rocm-systems/projects/rccl-tests/NOTICES.txt
+Copyright: 2015-2020, NVIDIA CORPORATION.
+License: BSD-3-Clause
+
+Files:
+ rocm-systems/projects/rccl/cmake/DownloadProject.CMakeLists.cmake.in
+ rocm-systems/projects/rccl/cmake/DownloadProject.cmake
+Copyright: 2015, Craig Scott
+License: Expat
+Comment:
+ Files look to originate from [1].
+ .
+ [1]: https://github.com/Crascit/DownloadProject
+
+Files:
+ rocm-systems/projects/rccl/cmake/Dependencies.cmake
+Copyright: 2019-2022, Advanced Micro Devices, Inc.
+License: Expat
+
+Files:
+ rocm-systems/projects/rccl/src/include/BfdBacktrace.hpp
+Copyright:
+ 2001-2014, Mellanox Technologies Ltd.
+ 2022, Advanced Micro Devices, Inc.
+License: BSD-3-clause
+Comment: This file appears to be based on
+ https://github.com/openucx/ucx/blob/v1.13.1/src/ucs/debug/debug.c
+
+Files:
+ rocm-systems/projects/rccl/src/include/ibvwrap.h
+Copyright:
+ 2015-2022, NVIDIA CORPORATION.
+ 2005-2007, Cisco Systems, Inc.
+ 2005, PathScale, Inc.
+ 2004, 2011, 2012, Intel Corporation.
+ 2004, 2005, Topspin Communications.
+License: BSD-3-Clause-Nvidia
+
+Files:
+ rocm-systems/projects/rccl/src/include/npkit/*
+ rocm-systems/projects/rccl/src/misc/npkit.cc
+Copyright: 2021, Microsoft Corporation.
+License: Expat
+Comment: These files were contributed by Microsoft in
+ https://github.com/ROCmSoftwarePlatform/rccl/pull/564
+ They are also distributed as patches at https://github.com/microsoft/NPKit
+ under the Expat license.
+
+Files:
+ rocm-systems/projects/rccl/src/include/nvtx3/*
+Copyright: 2009-2020, NVIDIA Corporation.
+License: Apache-2.0
+
+Files:
+ rocm-systems/projects/rccl/src/include/rccl_vars.h
+ rocm-systems/projects/rccl/src/include/rocm_smi_wrap.h
+ rocm-systems/projects/rccl/src/misc/rocm_smi_wrap.cc
+Copyright: 2019-2022, Advanced Micro Devices, Inc.
+License: Expat
+
+Files:
+ rocm-systems/projects/rccl/src/graph/connect.cc
+Copyright:
+ 2016-2022, NVIDIA CORPORATION.
+ 2019-2022, Advanced Micro Devices, Inc.
+ 2004-2005, The Trustees of Indiana University and Indiana University Research and Technology Corporation
+ 2004-2015, The University of Tennessee and The University of Tennessee Research Foundation
+ 2004-2005, High Performance Computing Center Stuttgart, University of Stuttgart
+ 2004-2005, The Regents of the University of California
+ 2015, Research Organization for Information Science and Technology (RIST)
+License: BSD-3-Clause-Nvidia and BSD-3-clause
+Comment: Code for binary tree based on
+ https://github.com/open-mpi/ompi/blob/v5.0.2/ompi/mca/coll/base/coll_base_topo.c
+
+Files:
+ rocm-systems/projects/rccl/tools/ib-test/*
+ rocm-systems/projects/rccl/tools/rccl-prim-test/copy_kernel.h
+ rocm-systems/projects/rccl/tools/topo_expl/include/*
+ rocm-systems/projects/rccl/tools/topo_expl/utils.cpp
+Copyright:
+ 2019-2022, Advanced Micro Devices, Inc.
+ 2015-2022, NVIDIA CORPORATION.
+License: BSD-3-Clause-Nvidia
+
+Files:
+ rocm-systems/projects/rccl/tools/HelloRccl/HelloRccl.cpp
+ rocm-systems/projects/rccl/tools/HelloRccl/HelloRccl.hpp
+ rocm-systems/projects/rccl/tools/GraphBench/GraphBench.cpp
+ rocm-systems/projects/rccl/tools/TopoVisual/extract_topo.awk
+ rocm-systems/projects/rccl/tools/TopoVisual/topo_visual.sh
+ rocm-systems/projects/rccl/tools/TransferBench/*
+ rocm-systems/projects/rccl/tools/rccl-prim-test/rccl_prim_test.cpp
+ rocm-systems/projects/rccl/tools/scripts/topo_val.sh
+ rocm-systems/projects/rccl/tools/topo_expl/include/model.h
+ rocm-systems/projects/rccl/tools/topo_expl/model.cpp
+ rocm-systems/projects/rccl/tools/topo_expl/topo_expl.cpp
+Copyright: 2019-2022, Advanced Micro Devices, Inc.
+License: Expat
+
+Files:
+ rocm-systems/projects/clr/*
+Copyright:
+ 2008-2025, Advanced Micro Devices, Inc
+License: Expat
+
+Files:
+ rocm-systems/projects/clr/rocclr/elf/elfio/*
+Copyright:
+ 2001-2015, Serge Lamikhov-Center
+ 2020-2021, Advanced Micro Devices, Inc.
+License: Expat
+
+Files:
+ rocm-systems/projects/clr/rocclr/include/GL/glx.h
+Copyright:
+ 1999-2006, Brian Paul
+License: Expat
+
+Files:
+ rocm-systems/projects/clr/rocclr/include/GL/glxext.h
+Copyright:
+ 2007, The Khronos Group Inc
+License: Khronos
+
+Files:
+ rocm-systems/projects/clr/opencl/*
+Copyright:
+ 2008-2024, Advanced Micro Devices, Inc
+ 2007-2013, The Khronos Group Inc
+License: Expat
+
+Files:
+ rocm-systems/projects/clr/opencl/khronos/headers/opencl1.2/*
+ rocm-systems/projects/clr/opencl/khronos/headers/opencl2.0/*
+ rocm-systems/projects/clr/opencl/khronos/headers/opencl2.1/*
+ rocm-systems/projects/clr/opencl/khronos/headers/EGL/*
+ rocm-systems/projects/clr/opencl/khronos/headers/GL/*
+ rocm-systems/projects/clr/opencl/amdocl/cl_icd_amd.h
+ rocm-systems/projects/clr/opencl/khronos/headers/KHR/*
+Copyright:
+ 2010-2022, Advanced Micro Devices, Inc
+ 2008-2016, The Khronos Group Inc
+License: Khronos
+
+Files:
+ rocm-systems/projects/clr/opencl/khronos/headers/opencl2.2/*
+Copyright:
+ 2010-2022, Advanced Micro Devices, Inc
+ 2013-2019, Intel Corporation
+ 2008-2021, The Khronos Group Inc
+License: Apache-2.0
+Comment:
+ There are duplicate license files in opencl/khronos/headers/opencl2.2/ and
+ The situation is discussed in [3] below.  The sources were migrated to
+ Apache 2.0.
+
+Files:
+ rocm-systems/projects/clr/opencl/khronos/headers/opencl2.2/tests/*
+ rocm-systems/projects/clr/opencl/khronos/icd/*
+Copyright:
+ 2012-2020, The Khronos Group Inc
+License: Apache-2.0
+Comment:
+ There is a duplicate license file in opencl/khronos/icd.  Following discussion
+ with upstream[3], it seems the following file with Apache-2.0 is applying:
+ .
+  * opencl/khronos/icd/LICENSE
+ .
+ [3]: https://github.com/ROCm/ROCm-OpenCL-Runtime/issues/147
+
+Files:
+ rocm-systems/shared/amdgpu-windows-interop/hsail-compiler/lib/loaders/elf/utils/*
+Copyright: 2016-2020 Advanced Micro Devices, Inc.  All rights reserved.
+           2006-2011 Joseph Koshy
+License: BSD-2-clause
+
+Files:
+ rocm-systems/shared/amdgpu-windows-interop/hsail-compiler/lib/loaders/elf/utils/common/uthash.h
+Copyright: 2003-2011, Troy D. Hanson
+License: BSD-1-Clause
+
+Files:
+ rocm-systems/shared/amdgpu-windows-interop/hsail-compiler/lib/loaders/elf/utils/common/win32/sys/queue.h
+Copyright: 1991, 1993 The Regents of the University of California.
+License: BSD-3-Clause
+
+Files:
+ rocm-systems/projects/hip/hip-lang-config.cmake.in
+Copyright:
+ 2021, Kitware, Inc
+License: Expat
+
+Files:
+ debian/*
+Copyright:
+ 2025, Tim Flink <Tim.Flink@amd.com> (From rocm-core)
+ 2020-2022, Norbert Preining <norbert@preining.info> (From rocm-smi-lib)
+ 2020, Norbert Preining <norbert@preining.info> (From rocm-cmake)
+ 2021-2022, Maxime Chambonnet <maxzor@maxzor.eu> (From rocm-smi-lib)
+ 2021, 2022, Maxime Chambonnet <maxzor@maxzor.eu> (From rocm-cmake)
+ 2022-2024, Étienne Mollier <emollier@debian.org> (From rocm-smi-lib)
+ 2021, 2022, Étienne Mollier <emollier@debian.org> (From rocm-cmake)
+ 2024, Xuanteng Huang <xuanteng.huang@outlook.com> (Fprm rocm-smi-lib)
+ 2023, Christian Kastner <ckk@debian.org> (From half)
+ 2025, Christian Kastner <ckk@debian.org> (From rocm-cmake)
+ 2024, Cordell Bloor <cgmb@slerp.xyz> (From rocm-cmake)
+ 2024, Cordell Bloor <cgmb@slerp.xyz> (From rocm-cmake)
+ 2025, Cordell Bloor <cgmb@debian.org> (Fprm rocm-smi-lib)
+ 2019-2022, Mo Zhou <lumin@debian.org> (From rocm-cmake)
+ 2026, Christian Bayle <bayle@debian.org>
+License: Expat
+Comment:
+ This file was also reusing copyright file from
+  rocm-rccl / rocm-hipamd (clr/rocm-hip/rocm-hipamd)
+
+License: Expat
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the "Software"), to deal
+ in the Software without restriction, including without limitation the rights
+ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ copies of the Software, and to permit persons to whom the Software is
+ furnished to do so, subject to the following conditions:
+ .
+ The above copyright notice and this permission notice shall be included in all
+ copies or substantial portions of the Software.
+ .
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ SOFTWARE.
+
+License: BSD-3-clause
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions
+ are met:
+ 1. Redistributions of source code must retain the above copyright
+    notice, this list of conditions and the following disclaimer.
+ 2. Redistributions in binary form must reproduce the above copyright
+    notice, this list of conditions and the following disclaimer in the
+    documentation and/or other materials provided with the distribution.
+ 3. Neither the name of the University nor the names of its contributors
+    may be used to endorse or promote products derived from this software
+    without specific prior written permission.
+ .
+ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+ ``AS IS'' AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+ LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+ A PARTICULAR PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL THE HOLDERS OR
+ CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+ EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+ PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+ PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+ LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+ NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+License: NCSA
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the "Software"), to
+ deal with the Software without restriction, including without limitation
+ the rights to use, copy, modify, merge, publish, distribute, sublicense,
+ and/or sell copies of the Software, and to permit persons to whom the
+ Software is furnished to do so, subject to the following conditions:
+ .
+ - Redistributions of source code must retain the above copyright notice,
+   this list of conditions and the following disclaimers.
+ - Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimers in
+   the documentation and/or other materials provided with the distribution.
+ - Neither the names of Advanced Micro Devices, Inc,
+   nor the names of its contributors may be used to endorse or promote
+   products derived from this Software without specific prior written
+   permission.
+ .
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+ THE CONTRIBUTORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR
+ OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+ ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+ DEALINGS WITH THE SOFTWARE.
+
+License: Apache-2.0
+ Apache License
+ Version 2.0, January 2004
+ http://www.apache.org/licenses/
+Comment:
+ On Debian systems, the full text of the Apache License
+ Version 2.0 can be found in the file '/usr/share/common-licenses/Apache-2.0'.
+
+License: LGPL-2.1+
+ GNU LESSER GENERAL PUBLIC LICENSE
+ Version 2.1, February 1999
+ .
+ Copyright (C) 1991, 1999 Free Software Foundation, Inc.
+ <https://fsf.org/>
+ Everyone is permitted to copy and distribute verbatim copies
+ of this license document, but changing it is not allowed.
+Comment:
+ On Debian systems, the full text of the GNU Lesser General Public License
+ version 2.1 can be found in the file '/usr/share/common-licenses/LGPL-2.1'.
+
+License: OFL-1.1
+ -----------------------------------------------------------
+ SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+ -----------------------------------------------------------
+ .
+ PREAMBLE
+ The goals of the Open Font License (OFL) are to stimulate worldwide
+ development of collaborative font projects, to support the font creation
+ efforts of academic and linguistic communities, and to provide a free and
+ open framework in which fonts may be shared and improved in partnership
+ with others.
+ .
+ The OFL allows the licensed fonts to be used, studied, modified and
+ redistributed freely as long as they are not sold by themselves. The
+ fonts, including any derivative works, can be bundled, embedded, 
+ redistributed and/or sold with any software provided that any reserved
+ names are not used by derivative works. The fonts and derivatives,
+ however, cannot be released under any other type of license. The
+ requirement for fonts to remain under this license does not apply
+ to any document created using the fonts or their derivatives.
+ .
+ DEFINITIONS
+ "Font Software" refers to the set of files released by the Copyright
+ Holder(s) under this license and clearly marked as such. This may
+ include source files, build scripts and documentation.
+ .
+ "Reserved Font Name" refers to any names specified as such after the
+ copyright statement(s).
+ .
+ "Original Version" refers to the collection of Font Software components as
+ distributed by the Copyright Holder(s).
+ .
+ "Modified Version" refers to any derivative made by adding to, deleting,
+ or substituting -- in part or in whole -- any of the components of the
+ Original Version, by changing formats or by porting the Font Software to a
+ new environment.
+ .
+ "Author" refers to any designer, engineer, programmer, technical
+ writer or other person who contributed to the Font Software.
+ .
+ PERMISSION & CONDITIONS
+ Permission is hereby granted, free of charge, to any person obtaining
+ a copy of the Font Software, to use, study, copy, merge, embed, modify,
+ redistribute, and sell modified and unmodified copies of the Font
+ Software, subject to the following conditions:
+ .
+ 1) Neither the Font Software nor any of its individual components,
+ in Original or Modified Versions, may be sold by itself.
+ .
+ 2) Original or Modified Versions of the Font Software may be bundled,
+ redistributed and/or sold with any software, provided that each copy
+ contains the above copyright notice and this license. These can be
+ included either as stand-alone text files, human-readable headers or
+ in the appropriate machine-readable metadata fields within text or
+ binary files as long as those fields can be easily viewed by the user.
+ .
+ 3) No Modified Version of the Font Software may use the Reserved Font
+ Name(s) unless explicit written permission is granted by the corresponding
+ Copyright Holder. This restriction only applies to the primary font name as
+ presented to the users.
+ .
+ 4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+ Software shall not be used to promote, endorse or advertise any
+ Modified Version, except to acknowledge the contribution(s) of the
+ Copyright Holder(s) and the Author(s) or with their explicit written
+ permission.
+ .
+ 5) The Font Software, modified or unmodified, in part or in whole,
+ must be distributed entirely under this license, and must not be
+ distributed under any other license. The requirement for fonts to
+ remain under this license does not apply to any document created
+ using the Font Software.
+ .
+ TERMINATION
+ This license becomes null and void if any of the above conditions are
+ not met.
+ .
+ DISCLAIMER
+ THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+ EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+ MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+ OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+ COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+ OTHER DEALINGS IN THE FONT SOFTWARE.
+
+License: BSD-2-clause
+ All rights reserved.
+ .
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions
+ are met:
+ 1. Redistributions of source code must retain the above copyright
+    notice, this list of conditions and the following disclaimer.
+ 2. Redistributions in binary form must reproduce the above copyright
+    notice, this list of conditions and the following disclaimer in the
+    documentation and/or other materials provided with the distribution.
+ .
+ THIS SOFTWARE IS PROVIDED BY THE AUTHOR AND CONTRIBUTORS ``AS IS'' AND
+ ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ ARE DISCLAIMED.  IN NO EVENT SHALL THE AUTHOR OR CONTRIBUTORS BE LIABLE
+ FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+ DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+ OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+ HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+ LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
+ OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+ SUCH DAMAGE.
+
+License: BSD-3-Clause-Nvidia
+ Copyright (c) 2015-2020, NVIDIA CORPORATION. All rights reserved.
+ .
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions
+ are met:
+  * Redistributions of source code must retain the above copyright
+    notice, this list of conditions and the following disclaimer.
+  * Redistributions in binary form must reproduce the above copyright
+    notice, this list of conditions and the following disclaimer in the
+    documentation and/or other materials provided with the distribution.
+  * Neither the name of NVIDIA CORPORATION, Lawrence Berkeley National
+    Laboratory, the U.S. Department of Energy, nor the names of their
+    contributors may be used to endorse or promote products derived
+    from this software without specific prior written permission.
+ .
+ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS ``AS IS'' AND ANY
+ EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+ PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL THE COPYRIGHT OWNER OR
+ CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+ EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+ PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+ PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY
+ OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+ (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ .
+ The U.S. Department of Energy funded the development of this software
+ under subcontract 7078610 with Lawrence Berkeley National Laboratory.
+
+License: Khronos
+ Permission is hereby granted, free of charge, to any person obtaining a
+ copy of this software and/or associated documentation files (the
+ "Materials"), to deal in the Materials without restriction, including
+ without limitation the rights to use, copy, modify, merge, publish,
+ distribute, sublicense, and/or sell copies of the Materials, and to
+ permit persons to whom the Materials are furnished to do so, subject to
+ the following conditions:
+ .
+ The above copyright notice and this permission notice shall be included
+ in all copies or substantial portions of the Materials.
+ .
+ MODIFICATIONS TO THIS FILE MAY MEAN IT NO LONGER ACCURATELY REFLECTS
+ KHRONOS STANDARDS. THE UNMODIFIED, NORMATIVE VERSIONS OF KHRONOS
+ SPECIFICATIONS AND HEADER INFORMATION ARE LOCATED AT
+    https://www.khronos.org/registry/
+ .
+ THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+ EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+ MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+ IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+ CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+ TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+ MATERIALS OR THE USE OR OTHER DEALINGS IN THE MATERIALS.
+                                                           
+License: GPL-2
+ GNU GENERAL PUBLIC LICENSE
+ Version 2, June 1991
+ .
+ Copyright (C) 1989, 1991 Free Software Foundation, Inc.,
+ <https://fsf.org/>
+ Everyone is permitted to copy and distribute verbatim copies
+ of this license document, but changing it is not allowed.
+Comment:
+ On Debian systems, the full text of the GNU General Public License
+ version 2 can be found in the file '/usr/share/common-licenses/GPL-2'.
+
+License: GPL-3+ with Bison-2.2 exception
+ Copyright (C) 1984, 1989-1990, 2000-2015, 2018-2021 Free Software Foundation,
+ Inc.
+ .
+ This program is free software: you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
+  .
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
+ .
+ You should have received a copy of the GNU General Public License
+ along with this program.  If not, see <https://www.gnu.org/licenses/>.  */
+ .
+ /*
+ As a special exception, you may create a larger work that contains
+ part or all of the Bison parser skeleton and distribute that work
+ under terms of your choice, so long as that work isn't itself a
+ parser generator using the skeleton or a modified version thereof
+ as a parser skeleton.  Alternatively, if you modify or redistribute
+ the parser skeleton itself, you may (at your option) remove this
+ special exception, which will cause the skeleton and the resulting
+ Bison output files to be licensed under the GNU General Public
+ License without this special exception.
+ .
+ This special exception was added by the Free Software Foundation in
+ version 2.2 of Bison.  */
+Comment:
+ On Debian systems, the full text of the GNU General Public License
+ version 3 can be found in the file '/usr/share/common-licenses/GPL-3'.
+
+License: MIT-0
+ Permission is hereby granted, free of charge, to any person obtaining
+ a copy of this software and associated documentation files (the
+ "Software"), to deal in the Software without restriction, including
+ without limitation the rights to use, copy, modify, merge, publish,
+ distribute, sublicense, and/or sell copies of the Software, and to
+ permit persons to whom the Software is furnished to do so.
+ .
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+ EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+ MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+ NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+ LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+License: BSD-1-Clause
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions are met:
+ .
+    * Redistributions of source code must retain the above copyright
+      notice, this list of conditions and the following disclaimer.
+ .
+ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS
+ IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED
+ TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
+ PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER
+ OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+ EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+ PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+ PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+ LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+ NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+

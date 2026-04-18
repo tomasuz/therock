@@ -1,0 +1,5 @@
+0002-disable-git-dependancy-for-manifest.patch
+#0003-Add-THEROCK_ENABLE_SYSTEMS-option.patch
+0003-Add-THEROCK_ENABLE_3RDPARTY-option.patch
+0004-Add-THEROCK_BUNDLE_EXTERNAL-option.patch
+0005-Fix-CPackComponent.patch

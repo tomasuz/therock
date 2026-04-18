@@ -1,0 +1,5 @@
+therock (7.12+ds-1) unstable; urgency=medium
+
+  * Initial release. (Closes: #1135388)
+
+ -- Christian Bayle <bayle@debian.org>  Sun, 19 Apr 2026 01:27:30 +0200

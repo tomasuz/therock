@@ -1,0 +1,42 @@
+#
+# therock
+#
+# rocm-cmake
+usr/share/doc/rocm-cmake/LICENSE
+#
+# rocm-core
+#
+# oam
+#
+# rocm_smi
+#
+usr/share/doc/rocm-smi-lib/copyright
+usr/share/doc/rocm-smi-lib/LICENSE.md
+#
+# half
+#
+usr/share/doc/half/LICENSE.txt
+#
+# rocprofiler-register
+#
+usr/share/doc/rocprofiler-register/LICENSE.md
+#
+# TODO
+#
+usr/amdgcn
+usr/lib/cmake/clang/ClangConfig.cmake
+usr/lib/cmake/clang/ClangConfigVersion.cmake
+usr/bin/amdclang
+usr/bin/amdclang++
+usr/bin/amdclang-cl
+usr/bin/amdclang-cpp
+usr/bin/amdflang
+usr/bin/amdlld
+usr/bin/offload-arch
+usr/llvm
+usr/lib/cmake/AMDDeviceLibs/AMDDeviceLibsConfig.cmake
+usr/lib/cmake/lld/LLDConfig.cmake
+usr/lib/cmake/lld/LLDConfigVersion.cmake
+usr/lib/cmake/llvm/LLVMConfig.cmake
+usr/lib/cmake/llvm/LLVMConfigVersion.cmake
+usr/.info/version

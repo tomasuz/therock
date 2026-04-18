@@ -1,0 +1,29 @@
+From: Christian Bayle <bayle@debian.org>
+Date: Fri, 1 May 2026 15:56:07 +0200
+Subject: Add THEROCK_ENABLE_SYSTEMS option
+
+Forwarded: not-needed
+---
+ CMakeLists.txt | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 3e1a5f2..680cd95 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -185,6 +185,7 @@ endblock()
+ # same way that clr does. While this *should* generally match the ROCM version, at
+ # least from a major/minor perspective, the ROCM version is a "user" version, whereas
+ # the HIP version is hardcoded into various places in the code.
++if(THEROCK_ENABLE_SYSTEMS)
+ block(SCOPE_FOR VARIABLES PROPAGATE THEROCK_HIP_MAJOR_VERSION THEROCK_HIP_MINOR_VERSION)
+   set(VERSION_PATH "${THEROCK_ROCM_SYSTEMS_SOURCE_DIR}/projects/hip/VERSION")
+   if(NOT EXISTS "${VERSION_PATH}")
+@@ -196,6 +197,7 @@ block(SCOPE_FOR VARIABLES PROPAGATE THEROCK_HIP_MAJOR_VERSION THEROCK_HIP_MINOR_
+   list(GET VERSION_LIST 2 THEROCK_HIP_PATCH_VERSION)
+   message(STATUS "HIP version: ${THEROCK_HIP_MAJOR_VERSION}.${THEROCK_HIP_MINOR_VERSION}.${THEROCK_HIP_PATCH_VERSION}")
+ endblock()
++endif()
+ 
+ ################################################################################
+ # Feature flags

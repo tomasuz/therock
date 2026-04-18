@@ -1,0 +1,22 @@
+Version: 5
+
+#Template: GitHub
+#Dist: https://github.com/rocm/therock
+#Dversionmangle: s/\+ds//
+#Oversionmangle: s/(.*)/$1+ds/
+
+Source: https://github.com/rocm/therock
+Matching-Pattern: refs/tags/therock-@ANY_VERSION@
+Git-Mode: shallow
+Git-Modules: base/half;base/rocm-cmake;base/rocm-kpack
+Dversionmangle: s/\+ds//
+Oversionmangle: s/(.*)/$1+ds/
+Mode: git
+
+Component: rocm-systems
+Source: https://github.com/rocm/rocm-systems
+Matching-Pattern: refs/tags/therock-@ANY_VERSION@
+Filenamemangle: s%therock-@ANY_VERSION@%therock-rocm-systems-$1%
+Version-Constraint: same
+Git-Mode: shallow
+Mode: git

@@ -1,0 +1,35 @@
+From: Christian Bayle <bayle@debian.org>
+Date: Mon, 27 Apr 2026 01:20:58 +0200
+Subject: disable git dependancy for manifest
+
+Forwarded: not-needed
+---
+ base/aux-overlay/CMakeLists.txt | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/base/aux-overlay/CMakeLists.txt b/base/aux-overlay/CMakeLists.txt
+index 95e1a6f..d77a052 100644
+--- a/base/aux-overlay/CMakeLists.txt
++++ b/base/aux-overlay/CMakeLists.txt
+@@ -29,7 +29,7 @@ if(NOT WIN32)
+     COMMAND "${CMAKE_COMMAND}" -E create_symlink "../lib/llvm/bin/offload-arch" "${CMAKE_CURRENT_BINARY_DIR}/bin/offload-arch"
+   )
+   install(FILES
+-    "${CMAKE_CURRENT_BINARY_DIR}/bin"
++    #"${CMAKE_CURRENT_BINARY_DIR}/bin"
+     "${CMAKE_CURRENT_BINARY_DIR}/llvm"
+     "${CMAKE_CURRENT_BINARY_DIR}/amdgcn"
+     DESTINATION .
+@@ -69,9 +69,10 @@ set(THEROCK_MANIFEST_SCRIPT "${THEROCK_SOURCE_DIR}/build_tools/generate_therock_
+ 
+ add_custom_command(
+   OUTPUT "${THEROCK_MANIFEST_JSON}"
+-  COMMAND "${Python3_EXECUTABLE}" "${THEROCK_MANIFEST_SCRIPT}" -o "${THEROCK_MANIFEST_JSON}"
++  #COMMAND "${Python3_EXECUTABLE}" "${THEROCK_MANIFEST_SCRIPT}" -o "${THEROCK_MANIFEST_JSON}"
++  COMMAND "/usr/bin/touch" "${THEROCK_MANIFEST_JSON}"
+   WORKING_DIRECTORY "${THEROCK_SOURCE_DIR}"
+-  DEPENDS "${THEROCK_MANIFEST_SCRIPT}" "${THEROCK_SOURCE_DIR}/.gitmodules"
++  #DEPENDS "${THEROCK_MANIFEST_SCRIPT}" "${THEROCK_SOURCE_DIR}/.gitmodules"
+   COMMENT "Generating TheRock manifest"
+   VERBATIM
+ )

@@ -1,0 +1,45 @@
+From: Christian Bayle <bayle@debian.org>
+Date: Fri, 1 May 2026 22:52:26 +0200
+Subject: Add-THEROCK_BUNDLE_EXTERNAL-option
+
+Forwarded: not-needed
+---
+ rocm-systems/projects/rocprofiler-register/CMakeLists.txt          | 7 ++++++-
+ .../cmake/rocprofiler_register_config_packaging.cmake              | 6 +++++-
+ 2 files changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/rocm-systems/projects/rocprofiler-register/CMakeLists.txt b/rocm-systems/projects/rocprofiler-register/CMakeLists.txt
+index 2fdf5c4..9a57228 100644
+--- a/rocm-systems/projects/rocprofiler-register/CMakeLists.txt
++++ b/rocm-systems/projects/rocprofiler-register/CMakeLists.txt
+@@ -100,7 +100,12 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}/${CMAKE_INSTALL_BINDIR
+ enable_testing()
+ include(CTest)
+ 
+-add_subdirectory(external)
++if(THEROCK_BUNDLE_EXTERNAL)
++  add_subdirectory(external)
++else()
++  find_package(glog REQUIRED)
++  find_package(fmt REQUIRED)
++endif()
+ add_subdirectory(source)
+ 
+ include(rocprofiler_register_config_install)
+diff --git a/rocm-systems/projects/rocprofiler-register/cmake/rocprofiler_register_config_packaging.cmake b/rocm-systems/projects/rocprofiler-register/cmake/rocprofiler_register_config_packaging.cmake
+index bb7a96c..6e4fec2 100644
+--- a/rocm-systems/projects/rocprofiler-register/cmake/rocprofiler_register_config_packaging.cmake
++++ b/rocm-systems/projects/rocprofiler-register/cmake/rocprofiler_register_config_packaging.cmake
+@@ -41,7 +41,11 @@ list(LENGTH ROCPROFILER_REGISTER_PACKAGING_COMPONENTS
+ # the packages we will generate
+ set(ROCPROFILER_REGISTER_COMPONENT_GROUPS "core" "tests")
+ 
+-set(COMPONENT_GROUP_core_COMPONENTS "core" "Development" "Unspecified" "external")
++if(THEROCK_BUNDLE_EXTERNAL)
++  set(COMPONENT_GROUP_core_COMPONENTS "core" "Development" "Unspecified" "external")
++else()
++  set(COMPONENT_GROUP_core_COMPONENTS "core" "Development" "Unspecified")
++endif()
+ set(COMPONENT_GROUP_tests_COMPONENTS "tests")
+ 
+ # variables for each component group. Note: eventually we will probably want to separate

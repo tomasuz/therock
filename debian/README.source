@@ -1,0 +1,233 @@
+therock for Debian
+-----------------
+
+patch:
+ patches/amd-mainline/rocm-systems/0003-Use-is_versioned-true-consistently-in-both-Comgr-Loa.patch
+
+ patches/amd-mainline/llvm-project/0001-Ensure-to-use-libamdhip64-with-major-version.patch
+ patches/amd-mainline/llvm-project/0002-hipcc-fix-default-include-path-on-Windows-and-adapt-.patch
+ patches/amd-mainline/llvm-project/0006-Rework-constructHipPath-so-HIP_PATH-env-var-is-lower.patch
+ patches/amd-mainline/llvm-project/0009-Add-gcc-toolset-13-prefix-detection.patch
+
+ patches/third-party/yaml-cpp/0001-emitterutils-Explicitly-include-cstdint.patch
+ patches/third-party/gmp/0001-acinclude.m4-fix-function-prototype-for-GCC-15.patch
+
+
+# (grep submodule ...gitmodules | cut -d\" -f2)
+.gitmodules			PATH						URL							WATCH							COMPONENT			PKG
+------------
+half				base/half					https://github.com/ROCm/half.git			https://github.com/ROCm/half/tags			rocm-half			libhalf-dev
+HIPIFY				compiler/hipify					https://github.com/ROCm/HIPIFY.git			https://github.com/ROCm/HIPIFY/tags			rocm-hipify
+llvm-project			compiler/amd-llvm				https://github.com/ROCm/llvm-project.git		https://github.com/ROCm/llvm-project/tags		rocm-amd-llvm
+rocm-cmake			base/rocm-cmake					https://github.com/ROCm/rocm-cmake.git			https://github.com/ROCm/rocm-cmake/tags			rocm-cmake
+rocprof-trace-decoder		profiler/rocprof-trace-decoder/binaries		https://github.com/ROCm/rocprof-trace-decoder.git	https://github.com/ROCm/rocprof-trace-decoder/tags	rocm-rocprof			(non-free)
+rocm-libraries			rocm-libraries					https://github.com/ROCm/rocm-libraries.git		https://github.com/rocm/rocm-libraries/tags		rocm-libraries		
+rocm-systems			rocm-systems					https://github.com/ROCm/rocm-systems.git		https://github.com/rocm/rocm-systems/tags		rocm-systems
+spirv-llvm-translator		compiler/spirv-llvm-translator			https://github.com/ROCm/SPIRV-LLVM-Translator.git	https://github.com/ROCm/SPIRV-LLVM-Translator/tags	rocm-spirv-llvm-translator
+amd-mesa			third-party/sysdeps/linux/amd-mesa/mesa-fork	https://github.com/ROCm/mesa-fork.git			https://github.com/ROCm/mesa-fork/tags			rocm-mesa-fork
+iree				iree-libs/iree					https://github.com/iree-org/iree.git
+fusilli				iree-libs/fusilli				https://github.com/iree-org/fusilli.git
+rocm-kpack			base/rocm-kpack					https://github.com/ROCm/rocm-kpack.git			https://github.com/ROCm/rocm-kpack/tags			rocm-kpack
+libhipcxx			math-libs/libhipcxx				https://github.com/ROCm/libhipcxx.git			https://github.com/ROCm/libhipcxx/tags			rocm-libhipcxx
+rocgdb				debug-tools/rocgdb/source			https://github.com/ROCm/rocgdb.git			https://github.com/ROCm/ROCgdb/tags			rocm-rocgdb
+
+rocm-libraries/.gitmodules:	PATH						URL
+---------------------------
+fin				projects/miopen/fin				https://github.com/ROCm/MIFin.git
+HostLibraryTests/googletest 	shared/tensile/HostLibraryTests/googletest	https://github.com/google/googletest.git
+
+rocm-systems/.gitmodules:					PATH								URL							WATCH						PKG
+-------------------------
+projects/rccl/ext-src/mscclpp					projects/rccl/ext-src/mscclpp					https://github.com/microsoft/mscclpp.git
+projects/rccl/ext-src/json					projects/rccl/ext-src/json					https://github.com/nlohmann/json.git
+projects/rocprofiler/perfetto					projects/rocprofiler/plugin/perfetto/perfetto			https://github.com/google/perfetto.git
+projects/rocprofiler-sdk/external/googletest			projects/rocprofiler-sdk/external/googletest			https://github.com/google/googletest.git
+projects/rocprofiler-register/external/glog			projects/rocprofiler-register/external/glog			https://github.com/google/glog.git			https://github.com/google/glog/tags		libgoogle-glog-dev
+projects/rocprofiler-sdk/external/glog				projects/rocprofiler-sdk/external/glog				https://github.com/google/glog.git			https://github.com/google/glog/tags		libgoogle-glog-dev
+projects/rocprofiler-sdk/external/fmt				projects/rocprofiler-sdk/external/fmt				https://github.com/fmtlib/fmt.git			https://github.com/fmtlib/fmt/tags		libfmt-dev
+projects/rocprofiler-register/external/fmt			projects/rocprofiler-register/external/fmt			https://github.com/fmtlib/fmt.git			https://github.com/fmtlib/fmt/tags		libfmt-dev
+projects/rocprofiler-sdk/source/docs/doxygen-awesome-css	projects/rocprofiler-sdk/external/doxygen-awesome-css		https://github.com/jothepro/doxygen-awesome-css.git
+projects/rocprofiler-sdk/external/ptl				projects/rocprofiler-sdk/external/ptl				https://github.com/jrmadsen/PTL				https://github.com/jrmadsen/PTL/tags		libptl-dev
+projects/rocprofiler-sdk/external/cereal			projects/rocprofiler-sdk/external/cereal			https://github.com/jrmadsen/cereal.git			https://github.com/jrmadsen/cereal/tags		libcereal-dev
+projects/rocprofiler-sdk/external/filesystem			projects/rocprofiler-sdk/external/filesystem			https://github.com/gulrak/filesystem.git		https://github.com/gulrak/filesystem/tags
+projects/rocprofiler-sdk/external/perfetto			projects/rocprofiler-sdk/external/perfetto			https://github.com/google/perfetto
+projects/rocprofiler-sdk/external/elfio				projects/rocprofiler-sdk/external/elfio				https://github.com/serge1/ELFIO.git			https://github.com/serge1/ELFIO/tags
+projects/rocprofiler-sdk/external/yaml-cpp			projects/rocprofiler-sdk/external/yaml-cpp			https://github.com/jbeder/yaml-cpp.git			https://github.com/jbeder/yaml-cpp/tags		libyaml-cpp-dev
+projects/rocprofiler-sdk/external/json				projects/rocprofiler-sdk/external/json				https://github.com/nlohmann/json.git			https://github.com/nlohmann/json/tags		nlohmann-json3-dev
+projects/rocprofiler-sdk/external/sqlite			projects/rocprofiler-sdk/external/sqlite			https://github.com/sqlite/sqlite
+projects/rocprofiler-sdk/external/pybind11			projects/rocprofiler-sdk/external/pybind11			https://github.com/pybind/pybind11.git
+projects/rocprofiler-sdk/external/gotcha			projects/rocprofiler-sdk/external/gotcha			https://github.com/ROCm/GOTCHA				https://github.com/ROCm/GOTCHA/releases
+projects/rocprofiler-systems/external/timemory			projects/rocprofiler-systems/external/timemory			https://github.com/ROCm/timemory.git
+projects/rocprofiler-systems/external/perfetto			projects/rocprofiler-systems/external/perfetto			https://github.com/google/perfetto.git			https://github.com/google/perfetto/tags		perfetto
+projects/rocprofiler-systems/external/elfio			projects/rocprofiler-systems/external/elfio			https://github.com/jrmadsen/ELFIO.git
+projects/rocprofiler-systems/external/dyninst			projects/rocprofiler-systems/external/dyninst			https://github.com/ROCm/dyninst.git
+projects/rocprofiler-systems/external/PTL			projects/rocprofiler-systems/external/PTL			https://github.com/jrmadsen/PTL.git
+projects/rocprofiler-systems/external/kokkos			projects/rocprofiler-systems/examples/lulesh/external/kokkos	https://github.com/kokkos/kokkos.git
+projects/rocprofiler-systems/external/papi			projects/rocprofiler-systems/external/papi			https://github.com/icl-utk-edu/papi.git
+projects/rocprofiler-systems/external/pybind11			projects/rocprofiler-systems/external/pybind11			https://github.com/jrmadsen/pybind11.git		https://github.com/pybind/pybind11/tags		pybind11-dev pybind11-json-dev
+projects/rocprofiler-systems/external/sqlite			projects/rocprofiler-systems/external/sqlite			https://github.com/sqlite/sqlite.git
+projects/rocprofiler-systems/examples/openmp/external/ompvv	projects/rocprofiler-systems/examples/openmp/external/ompvv	https://github.com/OpenMP-Validation-and-Verification/OpenMP_VV.git
+projects/rocprofiler-systems/external/googletest		projects/rocprofiler-systems/external/googletest		https://github.com/google/googletest.git
+projects/rocprofiler-systems/external/filesystem		projects/rocprofiler-systems/external/filesystem		https://github.com/gulrak/filesystem.git
+projects/rocprofiler-systems/external/spdlog			projects/rocprofiler-systems/external/spdlog			https://github.com/gabime/spdlog.git
+projects/rccl/ext-src/rocSHMEM					projects/rccl/ext-src/rocSHMEM					https://github.com/ROCm/rocSHMEM.git
+
+./rocm-systems/projects/rccl/.gitmodules:
+-----------------------------------------
+ext-src/mscclpp							ext-src/mscclpp							https://github.com/microsoft/mscclpp.git
+ext-src/json							ext-src/json							https://github.com/nlohmann/json.git
+ext-src/rocSHMEM						ext-src/rocSHMEM						https://github.com/ROCm/rocSHMEM.git
+
+./rocm-amd-llvm/polly/lib/External/isl/.gitmodules:
+---------------------------------------------------
+imath								imath								https://github.com/creachadair/imath.git
+
+find . -type l  | grep '/external/' | grep  -v '.so$\|.la$'
+./rocm-systems/projects/rocprofiler-register/external/fmt
+./rocm-systems/projects/rocprofiler-register/external/glog
+./rocm-systems/projects/rocprofiler-sdk/external/ptl
+./rocm-systems/projects/rocprofiler-sdk/external/elfio
+./rocm-systems/projects/rocprofiler-sdk/external/json
+./rocm-systems/projects/rocprofiler-sdk/external/perfetto
+./rocm-systems/projects/rocprofiler-sdk/external/pybind11
+./rocm-systems/projects/rocprofiler-sdk/external/gotcha
+./rocm-systems/projects/rocprofiler-sdk/external/glog
+./rocm-systems/projects/rocprofiler-sdk/external/fmt
+./rocm-systems/projects/rocprofiler-sdk/external/cereal
+./rocm-systems/projects/rocprofiler-sdk/external/yaml-cpp
+./rocm-systems/projects/rocprofiler-sdk/external/filesystem
+
+Python deps (what is initially installed in virtualenv depending on requirements.txt:
+-------------------------------------------------------------------------------------
+ply lit distlib zstandard urllib3 six setuptools PyYAML python-magic pyproject_hooks pygments pluggy platformdirs packaging nodeenv msgpack meson MarkupSafe joblib jmespath iniconfig identify filelock CppHeaderParser cfgv backports-zstd pyzstd python-discovery python-dateutil pytest mako build virtualenv pytest-cmake botocore s3transfer pre-commit boto3
+
+# ===== Missing =====
+# lit			https://github.com/llvm/llvm-project/tree/main/llvm/utils/lit
+# CppHeaderParser	https://pypi.org/project/CppHeaderParser
+# pytest-cmake		https://github.com/python-cmake/pytest-cmake
+
+python3-ply python3-distlib python3-zstandard python3-urllib3 python3-six python3-setuptools python3-yaml python3-magic python3-pyproject-hooks python3-pygments python3-pluggy python3-platformdirs python3-packaging nodeenv python3-msgpack meson python3-markupsafe python3-joblib python3-jmespath python3-iniconfig python3-identify python3-filelock python3-cfgv python3-backports.zstd python3-pyzstd python3-discovery python3-dateutil python3-pytest python3-mako python3-build python3-virtualenv python3-botocore python3-s3transfer pre-commit python3-boto3
+
+# third-party
+TODO: disable when FETCHCONTENT_FULLY_DISCONNECTED
+https://rocm-third-party-deps.s3.us-east-2.amazonaws.com/fftw-3.3.10.tar.gz
+https://rocm-third-party-deps.s3.us-east-2.amazonaws.com/flatbuffers-25.9.23.tar.gz
+https://rocm-third-party-deps.s3.us-east-2.amazonaws.com/grpc-v1.67.1.tar.gz
+https://rocm-third-party-deps.s3.us-east-2.amazonaws.com/json-3.12.0.tar.gz
+https://rocm-third-party-deps.s3.us-east-2.amazonaws.com/simde-0.8.2.tar.gz
+
+# configure order for 
+cmake -B build -GNinja \
+  -DCMAKE_BUILD_TYPE=Release \
+  -DTHEROCK_AMDGPU_FAMILIES=$THEROCK_AMDGPU_FAMILIES \
+  -DTHEROCK_ENABLE_ROCPROF_TRACE_DECODER_BINARY=OFF \
+  -DTHEROCK_ENABLE_ALL=ON \
+  -DTHEROCK_ENABLE_FFT=OFF \
+     -DCMAKE_C_COMPILER_LAUNCHER=ccache \
+     -DCMAKE_CXX_COMPILER_LAUNCHER=ccache \
+   .
+
+grep Including TheRockpkg.log | sed 's:(.*sid/therock-7.12+ds/: (:'
+-- Including subproject therock-bzip2 	(third-party/sysdeps/common/bzip2/.)
+-- Including subproject therock-expat 	(third-party/sysdeps/common/expat/.)
+-- Including subproject therock-gmp 	(third-party/sysdeps/common/gmp/.)
+-- Including subproject therock-libbacktrace 	(third-party/sysdeps/common/libbacktrace/.)
+-- Including subproject therock-libcap 	(third-party/sysdeps/linux/libcap/.)
+-- Including subproject therock-libdrm 	(third-party/sysdeps/linux/libdrm/.)
+-- Including subproject therock-liblzma 	(third-party/sysdeps/common/liblzma/.)
+-- Including subproject therock-ncurses 	(third-party/sysdeps/common/ncurses/.)
+-- Including subproject therock-numactl 	(third-party/sysdeps/linux/numactl/.)
+-- Including subproject therock-sqlite3 	(third-party/sysdeps/common/sqlite3/.)
+-- Including subproject therock-zlib 	(third-party/sysdeps/common/zlib/.)
+-- Including subproject therock-zstd 	(third-party/sysdeps/common/zstd/.)
+-- Including subproject therock-elfutils 	(third-party/sysdeps/linux/elfutils/.)
+-- Including subproject therock-mpfr 	(third-party/sysdeps/common/mpfr/.)
+-- Including subproject therock-libpciaccess 	(third-party/sysdeps/linux/libpciaccess/.)
+-- Including subproject therock-hwloc 	(third-party/sysdeps/common/hwloc/.)
+-- Including subproject therock-amd-mesa 	(third-party/sysdeps/linux/amd-mesa/.)
+-- Including subproject therock-aux-overlay 	(base/aux-overlay)
+-- Including subproject rocm-cmake 	(base/rocm-cmake)
+-- Including subproject rocm-core 	(rocm-systems/projects/rocm-core)
+-- Including subproject rocm_smi_lib 	(rocm-systems/projects/rocm-smi-lib)
+-- Including subproject rocprofiler-register 	(rocm-systems/projects/rocprofiler-register)
+-- Including subproject rocm-half 	(base/half)
+-- Including subproject amd-llvm 	(compiler/amd-llvm/llvm)
+-- Including subproject amd-comgr-impl 	(compiler/amd-llvm/amd/comgr)
+-- Including subproject amd-comgr 	(compiler/amd-comgr-stub)
+-- Including subproject hipcc 	(compiler/amd-llvm/amd/hipcc)
+-- Including subproject hipify 	(compiler/hipify)
+-- Including subproject therock-boost 	(third-party/boost/cmake_project)
+-- Including subproject therock-eigen 	(build/third-party/eigen/source)
+-- Including subproject therock-flatbuffers 	(build/third-party/flatbuffers/source)
+-- Including subproject therock-fmt 	(build/third-party/fmt/source)
+-- Including subproject therock-googletest 	(build/third-party/googletest/source)
+-- Including subproject therock-libdivide 	(build/third-party/libdivide/source)
+-- Including subproject therock-msgpack-cxx 	(build/third-party/msgpack-cxx/source)
+-- Including subproject therock-nlohmann-json 	(build/third-party/nlohmann-json/source)
+-- Including subproject therock-simde 	(third-party/simde/.)
+-- Including subproject therock-yaml-cpp 	(build/third-party/yaml-cpp/source)
+-- Including subproject therock-catch2 	(build/third-party/Catch2/source)
+-- Including subproject therock-FunctionalPlus 	(build/third-party/FunctionalPlus/source)
+-- Including subproject therock-fftw3 	(build/third-party/fftw3/source)
+-- Including subproject therock-fftw3f 	(build/third-party/fftw3/source)
+-- Including subproject therock-frugally-deep 	(build/third-party/frugally-deep/source)
+-- Including subproject therock-spdlog 	(build/third-party/spdlog/source)
+-- Including subproject therock-host-blas 	(third-party/host-blas/.)
+-- Including subproject therock-host-blas64 	(third-party/host-blas/.)
+-- Including subproject therock-SuiteSparse 	(build/third-party/SuiteSparse/source)
+-- Including subproject therock-grpc 	(build/third-party/grpc/source)
+-- Including subproject amdsmi 	(rocm-systems/projects/amdsmi)
+-- Including subproject ROCR-Runtime 	(rocm-systems/projects/rocr-runtime)
+-- Including subproject rocminfo 	(rocm-systems/projects/rocminfo)
+-- Including subproject hip-clr 	(rocm-systems/projects/clr)
+-- Including subproject hip-tests 	(rocm-systems/projects/hip-tests/catch)
+-- Including subproject ocl-icd 	(rocm-systems/projects/clr/opencl/khronos/icd)
+-- Including subproject ocl-clr 	(rocm-systems/projects/clr)
+-- Including subproject rocrtst 	(rocm-systems/projects/rocr-runtime/rocrtst/suites/test_common)
+-- Including subproject amd-dbgapi 	(rocm-systems/projects/rocdbgapi)
+-- Including subproject rocr-debug-agent 	(rocm-systems/projects/rocr-debug-agent)
+-- Including subproject rocr-debug-agent-tests 	(rocm-systems/projects/rocr-debug-agent/test)
+-- Including subproject rocgdb 	(debug-tools/rocgdb)
+-- Including subproject aqlprofile 	(rocm-systems/projects/aqlprofile)
+-- Including subproject rocprofiler-sdk 	(rocm-systems/projects/rocprofiler-sdk)
+-- Including subproject rocprofiler-compute 	(rocm-systems/projects/rocprofiler-compute)
+-- Including subproject roctracer 	(rocm-systems/projects/roctracer)
+-- Including subproject rocprofiler-systems 	(rocm-systems/projects/rocprofiler-systems)
+-- Including subproject rdc 	(rocm-systems/projects/rdc)
+-- Including subproject rccl 	(rocm-systems/projects/rccl)
+-- Including subproject rccl-tests 	(rocm-systems/projects/rccl-tests)
+-- Including subproject rocshmem 	(rocm-systems/projects/rocshmem)
+-- Including subproject rocRAND 	(rocm-libraries/projects/rocrand)
+-- Including subproject hipRAND 	(rocm-libraries/projects/hiprand)
+-- Including subproject rocPRIM 	(rocm-libraries/projects/rocprim)
+-- Including subproject hipCUB 	(rocm-libraries/projects/hipcub)
+-- Including subproject rocThrust 	(rocm-libraries/projects/rocthrust)
+-- Including subproject mxDataGenerator 	(rocm-libraries/shared/mxdatagenerator)
+-- Including subproject hipBLAS-common 	(rocm-libraries/projects/hipblas-common)
+-- Including subproject rocRoller 	(rocm-libraries/shared/rocroller)
+-- Including subproject hipBLASLt 	(rocm-libraries/projects/hipblaslt)
+-- Including subproject rocBLAS 	(rocm-libraries/projects/rocblas)
+-- Including subproject rocSPARSE 	(rocm-libraries/projects/rocsparse)
+-- Including subproject hipSPARSE 	(rocm-libraries/projects/hipsparse)
+-- Including subproject hipSPARSELt 	(rocm-libraries/projects/hipsparselt)
+-- Including subproject rocSOLVER 	(rocm-libraries/projects/rocsolver)
+-- Including subproject hipSOLVER 	(rocm-libraries/projects/hipsolver)
+-- Including subproject hipBLAS 	(rocm-libraries/projects/hipblas)
+-- Including subproject rocWMMA 	(rocm-libraries/projects/rocwmma)
+-- Including subproject libhipcxx 	(math-libs/libhipcxx)
+-- Including subproject composable_kernel 	(rocm-libraries/projects/composablekernel)
+-- Including subproject MIOpen 	(rocm-libraries/projects/miopen)
+-- Including subproject hipDNN 	(rocm-libraries/projects/hipdnn)
+-- Including subproject miopenprovider 	(rocm-libraries/dnn-providers/miopen-provider)
+-- Including subproject hipblasltprovider 	(rocm-libraries/dnn-providers/hipblaslt-provider)
+-- Including subproject hipDNN_samples 	(rocm-libraries/projects/hipdnn/samples)
+-- Including subproject rocdecode 	(rocm-systems/projects/rocdecode)
+-- Including subproject rocjpeg 	(rocm-systems/projects/rocjpeg)
+
+# See https://github.com/pypa/manylinux
+
+# DOC
+https://github.com/ROCm/TheRock/blob/therock-7.12/docs/development/dependencies.md
+https://github.com/ROCm/TheRock/blob/main/docs/development/dependencies.md
+
+ -- Christian Bayle <bayle@debian.org>  Sun, 19 Apr 2026 01:27:30 +0200
