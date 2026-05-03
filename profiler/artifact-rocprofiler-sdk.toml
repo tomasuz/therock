@@ -1,0 +1,36 @@
+# rocprofiler-sdk
+[components.dbg."profiler/rocprofiler-sdk/stage"]
+[components.dev."profiler/rocprofiler-sdk/stage"]
+include = [
+  "share/rocprofiler-sdk/samples/**",
+]
+[components.doc."profiler/rocprofiler-sdk/stage"]
+[components.lib."profiler/rocprofiler-sdk/stage"]
+include = [
+  "libexec/rocprofiler-sdk/**",
+]
+[components.run."profiler/rocprofiler-sdk/stage"]
+include = [
+  "bin/**",
+  "share/rocprofiler-sdk/**",
+  "share/rocprofiler-sdk-rocpd/**",
+  "share/rocprofiler-sdk-roctx/**",
+  "share/rocprofiler-sdk-rocattach/**",
+  "lib/python*/**",
+]
+[components.test."profiler/rocprofiler-sdk/stage"]
+include = [
+  "share/rocprofiler-sdk/tests/**",
+]
+
+# roctracer
+[components.dbg."profiler/roctracer/stage"]
+[components.dev."profiler/roctracer/stage"]
+[components.doc."profiler/roctracer/stage"]
+[components.lib."profiler/roctracer/stage"]
+[components.run."profiler/roctracer/stage"]
+[components.test."profiler/roctracer/stage"]
+
+# rocprof-trace-decoder-binary
+[components.lib."profiler/rocprof-trace-decoder/stage"]
+optional = true
