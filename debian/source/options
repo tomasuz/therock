@@ -1,1 +1,0 @@
-#extend-diff-ignore = "(^|/)(base\+half/*|base\+rocm-cmake/*)"

@@ -93,6 +93,11 @@ override_dh_auto_configure:
 	# Fix for rocprofiler-register
 	##perl -pi -e 's/^set\(CMAKE_INSTALL_LIBDIR/#set(CMAKE_INSTALL_LIBDIR/' \
 	##	rocm-systems/projects/rocprofiler-register/CMakeLists.txt
+	[ ! -d base/half ] || rmdir base/half
+	[ ! -d base/rocm-cmake ] || rmdir base/rocm-cmake
+	ln -s ../base--half base/half
+	ln -s ../base--rocm-cmake base/rocm-cmake
+	ls -al base
 	dh_auto_configure -- $(CMAKE_FLAGS)
 
 override_dh_auto_test:
