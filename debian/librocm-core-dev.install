@@ -1,0 +1,4 @@
+usr/include/rocm-core
+usr/lib/*/librocm-core.so
+usr/lib/*/cmake/rocm-core
+usr/share/doc/rocm-core

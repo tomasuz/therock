@@ -1,0 +1,109 @@
+#!/usr/bin/make -f
+
+# See debhelper(7) (uncomment to enable).
+# Output every command that modifies files on the build system.
+#export DH_VERBOSE = 1
+
+# See FEATURE AREAS in dpkg-buildflags(1).
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+
+# See ENVIRONMENT in dpkg-buildflags(1).
+# Package maintainers to append CFLAGS.
+#export DEB_CFLAGS_MAINT_APPEND  = -Wall -pedantic
+# Package maintainers to append LDFLAGS.
+#export DEB_LDFLAGS_MAINT_APPEND = -Wl,--as-needed
+
+# Disable CF protection (incompatible with amd-llvm)
+# see man dpkg-buildflags 
+## Needed for compilers
+##export DEB_BUILD_MAINT_OPTIONS = hardening=-branch,-stackclash,-stackprotectorstrong,-stackprotector reproducible=-fixfilepath,-fixdebugpath
+
+CMAKE_FLAGS_THEROCK_DISABLE = \
+  -DTHEROCK_ENABLE_ALL=OFF \
+  -DTHEROCK_ENABLE_CORE=OFF \
+  -DTHEROCK_ENABLE_COMM_LIBS=OFF \
+  -DTHEROCK_ENABLE_DEBUG_TOOLS=OFF \
+  -DTHEROCK_ENABLE_MATH_LIBS=OFF \
+  -DTHEROCK_ENABLE_ML_LIBS=OFF \
+  -DTHEROCK_ENABLE_PROFILER=OFF \
+  -DTHEROCK_ENABLE_DC_TOOLS=OFF \
+  -DTHEROCK_ENABLE_MEDIA_LIBS=OFF \
+  -DTHEROCK_ENABLE_HOST_MATH=OFF \
+  -DTHEROCK_RESET_FEATURES=OFF \
+  -DTHEROCK_ENABLE_IREE_LIBS=OFF \
+  -DTHEROCK_BUNDLE_SYSDEPS=OFF
+
+# This kind of option don't go threw submodules
+# -DLLVM_EXTERNAL_PROJECTS="SPIRV-Headers" \
+# -DLLVM_EXTERNAL_SPIRV_HEADERS_SOURCE_DIR=$(CURDIR)/spirv-headers \
+# -DLLVM_TOOL_SPIRV_HEADERS_BUILD=ON \
+#
+#THEROCK_AMDGPU_FAMILIES=dcgpu-all
+#THEROCK_AMDGPU_FAMILIES=igpu-all
+THEROCK_AMDGPU_FAMILIES=dgpu-all
+
+CMAKE_FLAGS = \
+  -DCMAKE_BUILD_TYPE=Release \
+  -DTHEROCK_VERBOSE=ON \
+  -DTHEROCK_INSTALL_LIBDIR=lib/$(DEB_HOST_MULTIARCH) \
+  -DROCM_INSTALL_LIBDIR=lib/$(DEB_HOST_MULTIARCH) \
+  -DCMAKE_INSTALL_LIBDIR=lib/$(DEB_HOST_MULTIARCH) \
+  -DTHEROCK_AMDGPU_FAMILIES=$(THEROCK_AMDGPU_FAMILIES) \
+  -DTHEROCK_ENABLE_ALL=OFF \
+  -DTHEROCK_BUNDLE_SYSDEPS=OFF \
+     -DCMAKE_C_COMPILER_LAUNCHER=ccache \
+     -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+
+# See https://github.com/ROCm/TheRock/blob/main/docs/rfcs/RFC0007-rdc-therock-integration.md
+# See https://github.com/ROCm/TheRock/blob/main/docs/development/artifacts.md
+#  -DTHEROCK_BUNDLED_BZIP2=OFF \
+#  -DTHEROCK_BUNDLED_ELFUTILS=OFF \
+#  -DTHEROCK_BUNDLED_EXPAT=OFF \
+#  -DTHEROCK_BUNDLED_GMP=OFF \
+#  -DTHEROCK_BUNDLED_HWLOC=OFF \
+#  -DTHEROCK_BUNDLED_LIBBACKTRACE=OFF \
+#  -DTHEROCK_BUNDLED_LIBCAP=OFF \
+#  -DTHEROCK_BUNDLED_LIBDRM=OFF \
+#  -DTHEROCK_BUNDLED_LIBLZMA=OFF \
+#  -DTHEROCK_BUNDLED_MPFR=OFF \
+#  -DTHEROCK_BUNDLED_NCURSES=OFF \
+#  -DTHEROCK_BUNDLED_NUMACTL=OFF \
+#  -DTHEROCK_BUNDLED_SQLITE3=OFF \
+#  -DTHEROCK_BUNDLED_ZLIB=OFF \
+#  -DTHEROCK_BUNDLED_ZSTD=OFF \
+#  -DTHEROCK_BUNDLED_AMDMESA=OFF
+
+
+%:
+	dh $@ --buildsystem=cmake+ninja
+
+override_dh_auto_configure:
+	##dpkg -l '*' | grep ^ii
+	# Fix path for rocm-core only
+	##perl -pi -e 's/\@CMAKE_INSTALL_LIBDIR\@/\@THEROCK_INSTALL_LIBDIR\@/' \
+	##	cmake/therock_subproject.cmake
+	# Not really required for a non lib package
+	##perl -pi -e 's/^set\(CMAKE_INSTALL_LIBDIR/#set(CMAKE_INSTALL_LIBDIR/' \
+	##	base/rocm-cmake/share/rocmcmakebuildtools/cmake/ROCMCreatePackage.cmake
+	##perl -pi -e 's/^set\(CMAKE_INSTALL_LIBDIR/#set(CMAKE_INSTALL_LIBDIR/' \
+	##	base/rocm-cmake/share/rocmcmakebuildtools/cmake/ROCMInstallTargets.cmake
+	# Fix for rocm-smi-lib (oam, rocm_smi)
+	##perl -pi -e 's/^set\(CMAKE_INSTALL_LIBDIR/#set(CMAKE_INSTALL_LIBDIR/' \
+	##	rocm-systems/projects/rocm-smi-lib/CMakeLists.txt
+	# Fix for rocprofiler-register
+	##perl -pi -e 's/^set\(CMAKE_INSTALL_LIBDIR/#set(CMAKE_INSTALL_LIBDIR/' \
+	##	rocm-systems/projects/rocprofiler-register/CMakeLists.txt
+	dh_auto_configure -- $(CMAKE_FLAGS)
+
+override_dh_auto_test:
+	:
+
+#execute_after_dh_fixperms:
+	#chmod +x $(CURDIR)/debian/librocprofiler-register-dev/usr/share/rocprofiler-register/setup-env.sh
+
+# disable dwz incompatible with clang debug info
+#override_dh_dwz:
+#	:
+
+#override_dh_shlibdeps:
+#	dh_shlibdeps --exclude=hipify-clang

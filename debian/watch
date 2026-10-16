@@ -1,0 +1,109 @@
+Version: 5
+
+Template: GitHub
+Dist: https://github.com/rocm/therock
+Dversionmangle: s/\+ds//
+Oversionmangle: s/(.*)/$1+ds/
+
+Component: base--half
+Template: GitHub
+Dist: https://github.com/rocm/half.git
+Dversionmangle: s/\+ds//
+Oversionmangle: s/(.*)/$1+ds/
+Version-Constraint: same
+
+#Component: compiler+hipify
+#Template: GitHub
+#Dist: https://github.com/rocm/hipify.git
+#Dversionmangle: s/\+ds//
+#Oversionmangle: s/(.*)/$1+ds/
+#Version-Constraint: same
+
+#Component: compiler+amd-llvm
+#Template: GitHub
+#Dist: https://github.com/rocm/llvm-project.git
+#Dversionmangle: s/\+ds//
+#Oversionmangle: s/(.*)/$1+ds/
+#Version-Constraint: same
+
+Component: base--rocm-cmake
+Template: GitHub
+Dist: https://github.com/rocm/rocm-cmake.git
+Dversionmangle: s/\+ds//
+Oversionmangle: s/(.*)/$1+ds/
+Version-Constraint: same
+
+#Component: rocm-libraries
+#Template: GitHub
+#Dist: https://github.com/rocm/rocm-libraries
+#Dversionmangle: s/\+ds//
+#Oversionmangle: s/(.*)/$1+ds/
+#Version-Constraint: same
+
+#Component: rocm-systems
+#Template: GitHub
+#Dist: https://github.com/rocm/rocm-systems.git
+#Dversionmangle: s/\+ds//
+#Oversionmangle: s/(.*)/$1+ds/
+#Version-Constraint: same
+
+#Component: compiler+spirv-llvm-translator
+#Template: GitHub
+#Dist: https://github.com/rocm/spirv-llvm-translator.git
+#Dversionmangle: s/\+ds//
+#Oversionmangle: s/(.*)/$1+ds/
+#Version-Constraint: same
+
+#Component: debug-tools+rocgdb+source
+#Template: GitHub
+#Dist: https://github.com/rocm/rocgdb.git
+#Dversionmangle: s/\+ds//
+#Oversionmangle: s/(.*)/$1+ds/
+#Version-Constraint: same
+
+#Component: math-libs+libhipcxx
+#Template: GitHub
+#Dist: https://github.com/rocm/libhipcxx.git
+#Dversionmangle: s/\+ds//
+#Oversionmangle: s/(.*)/$1+ds/
+#Version-Constraint: same
+
+#Component: rocm-docs
+#Template: GitHub
+#Dist: https://github.com/rocm/rocm-docs.git
+#Dversionmangle: s/\+ds//
+#Oversionmangle: s/(.*)/$1+ds/
+#Version-Constraint: same
+
+#Component: third-party+sysdeps+common+mesa-fork
+#Template: GitHub
+#Dist: https://github.com/rocm/mesa-fork.git
+#Dversionmangle: s/\+ds//
+#Oversionmangle: s/(.*)/$1+ds/
+#Version-Constraint: same
+
+##Source: https://github.com/rocm/therock
+##Matching-Pattern: refs/tags/therock-@ANY_VERSION@
+##Git-Mode: shallow
+##Git-Modules: base/half;base/rocm-cmake;compiler/amd-llvm;compiler/hipify;compiler/spirv-llvm-translator;debug-tools/rocgdb/source;math-libs/libhipcxx;third-party/sysdeps/linux/amd-mesa/mesa-fork
+##Dversionmangle: s/\+ds//
+##Oversionmangle: s/(.*)/$1+ds/
+##Mode: git
+#
+##Component: rocm-systems
+##Source: https://github.com/rocm/rocm-systems
+##Matching-Pattern: refs/tags/therock-@ANY_VERSION@
+##Filenamemangle: s%therock-@ANY_VERSION@%therock-rocm-systems-$1%
+##Git-Modules: all
+##Version-Constraint: same
+##Git-Mode: shallow
+##Mode: git
+#
+##Component: rocm-libraries
+##Source: https://github.com/rocm/rocm-libraries
+##Matching-Pattern: refs/tags/therock-@ANY_VERSION@
+##Filenamemangle: s%therock-@ANY_VERSION@%therock-rocm-libraries-$1%
+##Git-Modules: all
+##Version-Constraint: same
+##Git-Mode: shallow
+##Mode: git

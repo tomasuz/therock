@@ -1,0 +1,284 @@
+Source: therock
+Section: misc
+Priority: optional
+Maintainer: Christian Bayle <bayle@debian.org>
+Rules-Requires-Root: no
+Build-Depends:
+ debhelper-compat (= 13),
+ dh-cmake,
+ gfortran,
+ git,
+ ninja-build,
+ cmake,
+ pkgconf,
+ xxd,
+ patchelf,
+ automake,
+ libtool,
+ python3-venv,
+ python3-dev,
+ libegl1-mesa-dev,
+ libncurses-dev,
+ texlive,
+ texinfo,
+ bison,
+ flex,
+ ccache,
+ python3-build, meson, python3-magic, python3-yaml, python3-setuptools, python3-tomli, python3-mako,
+ python3-boto3,
+ python3-joblib, python3-msgpack,
+ python3-zstandard,
+ python3-psutil,
+ libfmt-dev, libgoogle-glog-dev,
+ libcereal-dev, nlohmann-json3.12-dev, libptl-dev, pybind11-dev, libyaml-cpp-dev,
+ perfetto,
+ libhalf-dev,
+ libavcodec-dev, libavformat-dev,
+ bzip2,
+ flatbuffers-compiler-dev, libflatbuffers-dev, flatbuffers-compiler, python3-flatbuffers,
+ libdrm-dev,
+ libsimde-dev,
+ libgrpc-dev,
+ fftw-dev,
+ spirv-headers,
+ libnuma-dev,
+ libelf-dev,
+ gcc-multilib,
+ spirv-tools-dev,
+ spirv-tools,
+ libdw-dev,
+ libmsgpack-cxx-dev,
+ python3-cppheaderparser,
+ llvm-tools,
+ libmpfr-dev,
+ libgmp3-dev,
+ libva-dev,
+ libsqlite3-dev,
+ libspdlog-dev,
+ libcap-dev,
+ protobuf-compiler,
+ protobuf-compiler-grpc,
+ libgrpc++-dev,
+ libdivide-dev,
+ python3-pytest-cmake,
+ libcatch2-dev,
+ libopenblas-dev,
+ libopenblas64-dev,
+ libfftw3-dev,
+  libotf2-trace-dev,
+  libgrpc-dev,
+  elfutils,
+  libsuitesparse-dev,
+  libeigen3-dev,
+  libfdeep-dev,
+  libfplus-dev,
+# TODO third-party/
+# libboost1.90-all-dev,
+# libeigen3-dev
+# libfmt-dev
+# googletest
+## ? indexer
+# nlohmann-json -> nlohmann-json3.12-dev
+# libspdlog-dev
+# libyaml-cpp-dev
+# catch2,
+# libfftw3-dev
+# frugally-deep -> libfdeep-dev
+# libgrpc-dev
+# libdivide-dev
+# libopenmpi-dev
+# libsuitesparse-dev
+# flatbuffers-compiler-dev, libflatbuffers-dev, flatbuffers-compiler, python3-flatbuffers,
+# FunctionalPlus -> libfplus-dev
+# host-blas -> libopenblas-dev libopenblas64-dev ?
+# libmsgpack-cxx-dev
+# libsimde-dev
+# lit -> llvm-lit -> llvm-tools
+# TODO third-party/sysdeps/linux/
+Standards-Version: 4.7.4
+Homepage: https://github.com/rocm/therock
+Vcs-Browser: https://salsa.debian.org/rocm-team/therock
+Vcs-Git: https://salsa.debian.org/rocm-team/therock.git
+
+Package: therock-dev
+Section: libdevel
+Architecture: amd64 arm64
+Depends:
+ libhalf-dev,
+ librocm-core-dev,
+ librocprofiler-register-dev,
+ liboam-dev,
+ librocm-smi-dev,
+ ${misc:Depends},
+Description: AMD ROCm software - libraries
+ ROCm is an open-source stack, composed primarily of open-source
+ software, designed for graphics processing unit (GPU) computation.
+ ROCm consists of a collection of drivers, development tools,
+ and APIs that enable GPU programming from low-level kernel
+ to end-user applications.
+ .
+ This package is a metapackage to install dev headers
+
+Package: therock
+Architecture: any
+Multi-Arch: same
+Depends:
+ ${shlibs:Depends},
+ ${misc:Depends},
+Description: AMD ROCm software
+ ROCm is an open-source stack, composed primarily of open-source
+ software, designed for graphics processing unit (GPU) computation.
+ ROCm consists of a collection of drivers, development tools,
+ and APIs that enable GPU programming from low-level kernel
+ to end-user applications.
+
+Package: librocm-core1
+Section: libs
+Architecture: amd64 arm64
+Depends:
+ python3:any,
+ ${shlibs:Depends},
+ ${misc:Depends},
+Description: provides methods to get information about installed ROCm
+ rocm-core can be used to get a ROCm release version in addition to other
+ base information like install path.
+ .
+ rocm-core is not used by all ROCm components and may not provide an accurate
+ value for versions if the other component packages are not updated at the
+ same time.
+
+Package: librocm-core-dev
+Section: libdevel
+Architecture: amd64 arm64
+Depends:
+ librocm-core1 (= ${binary:Version}),
+ ${misc:Depends},
+Description: provides methods to get information about installed ROCm - headers
+ rocm-core can be used to get a ROCm release version in addition to other
+ base information like install path.
+ .
+ rocm-core is not used by all ROCm components and may not provide an accurate
+ value for versions if the other component packages are not updated at the
+ same time.
+ .
+ This package provides the librocm-core1 development headers
+
+Package: librocprofiler-register0
+Section: libs
+Architecture: amd64 arm64
+Depends:
+ python3:any,
+ ${shlibs:Depends},
+ ${misc:Depends},
+Description: helper library for performance analysis
+ coordinates the modification of the intercept API table(s) of the
+ HSA/HIP/ROCTx runtime libraries by the ROCprofiler (v2) library.
+ It provides a consistent and automated mechanism of enabling performance
+ analysis in the ROCm runtimes which does not rely on environment
+ variables or unique methods for each runtime library.
+
+Package: librocprofiler-register-dev
+Section: libdevel
+Architecture: amd64 arm64
+Depends:
+ librocprofiler-register0 (= ${binary:Version}),
+ ${misc:Depends},
+Description: helper library for performance analysis - headers
+ coordinates the modification of the intercept API table(s) of the
+ HSA/HIP/ROCTx runtime libraries by the ROCprofiler (v2) library.
+ It provides a consistent and automated mechanism of enabling performance
+ analysis in the ROCm runtimes which does not rely on environment
+ variables or unique methods for each runtime library.
+ .
+ This package provides the librocprofiler-register0 development headers
+
+Package: rocm-cmake
+Architecture: all
+Depends: ${misc:Depends}
+Multi-Arch: foreign
+Description: AMD ROCm CMake modules
+ rocm-cmake provides CMake modules for common build and development
+ tasks within the ROCm project, such as setting version numbers,
+ configuring CPack properties, and running static analysis tools.
+ rocm-cmake is not typically required for building libraries or
+ programs that use ROCm.
+
+Package: rocm-smi
+Architecture: linux-any
+Section: utils
+Depends: ${misc:Depends},
+         python3:any,
+         librocm-smi64-1 (= ${binary:Version})
+Description: ROCm System Management Interface (ROCm SMI) command-line interface
+ This is the reference implementation from AMD, exposing the ROCm SMI library
+ to the user. It presents a Python executable, `rocm-smi`.
+
+Package: librocm-smi64-1
+Architecture: linux-any
+Section: libs
+Depends: ${misc:Depends},
+         ${shlibs:Depends}
+Description: ROCm System Management Interface (ROCm SMI) library
+ The ROCm System Management Interface Library, or ROCm SMI library,
+ is part of the ROCm software stack. It is a C library for Linux
+ that provides a user space interface for applications to monitor
+ and control GPU applications.
+
+Package: librocm-smi-dev
+Architecture: linux-any
+Section: libdevel
+Depends: ${misc:Depends},
+         librocm-smi64-1 (= ${binary:Version}),
+         liboam-dev (= ${binary:Version}),
+         libdrm-dev,
+Description: ROCm System Management Interface (ROCm SMI) library headers
+ ROCm SMI is part of the ROCm software stack. It is a C library for Linux
+ that provides a user-space interface for applications to monitor and
+ control GPU applications.
+ .
+ This package contains the development headers.
+
+Package: liboam1
+Architecture: linux-any
+Section: libs
+Depends: ${misc:Depends},
+         ${shlibs:Depends}
+Description: Datacenter flavor of a GPU system-management API
+ OCP Accelerator Module (OAM), is an Open Compute Project (OCP) hardware
+ standard, used in datacenters and high-performance-computing (HPC) clusters.
+ This library is the sibling of the ROCm System Management Interface (SMI)
+ Application Programming Interface (API), targeted at OAMs.
+
+Package: liboam-dev
+Architecture: linux-any
+Section: libdevel
+Depends: ${misc:Depends},
+         liboam1 (= ${binary:Version})
+Description: Datacenter flavor of a GPU system-management API headers
+ OCP Accelerator Module (OAM), is an Open Compute Project (OCP) hardware
+ standard, used in datacenters and high-performance-computing (HPC) clusters.
+ This library is the sibling of the ROCm System Management Interface (SMI)
+ Application Programming Interface (API), targeted at OAMs.
+ .
+ This package contains the development headers.
+
+Package: libhalf-dev
+Section: libdevel
+Architecture: all
+Depends: ${misc:Depends}
+Description: C++ library for half precision floating point arithmetics
+ This is a C++ header-only library to provide an IEEE-754 conformant half-
+ precision floating point type along with corresponding arithmetic operators,
+ type conversions and common mathematical functions. It aims for both
+ efficiency and ease of use, trying to accurately mimic the behaviour of the
+ builtin floating point types at the best performance possible. It
+ automatically uses and provides C++11 features when possible, but stays
+ completely C++98-compatible when necessary.
+ .
+ Features:
+  * Easy to use half-precision floating point type
+  * All arithmetic operators and mathematical functions
+  * Fully C++98-compatible, while supporting C++11 features
+  * IEEE 754 conformant data representation
+  * Integrating well with existing floating point types
+  * Single header file simple to include, no building required
