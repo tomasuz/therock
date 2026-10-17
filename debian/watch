@@ -19,12 +19,12 @@ Version-Constraint: same
 #Oversionmangle: s/(.*)/$1+ds/
 #Version-Constraint: same
 
-#Component: compiler+amd-llvm
-#Template: GitHub
-#Dist: https://github.com/rocm/llvm-project.git
-#Dversionmangle: s/\+ds//
-#Oversionmangle: s/(.*)/$1+ds/
-#Version-Constraint: same
+Component: compiler--amd-llvm
+Template: GitHub
+Dist: https://github.com/rocm/llvm-project.git
+Dversionmangle: s/\+ds//
+Oversionmangle: s/(.*)/$1+ds/
+Version-Constraint: same
 
 Component: base--rocm-cmake
 Template: GitHub
