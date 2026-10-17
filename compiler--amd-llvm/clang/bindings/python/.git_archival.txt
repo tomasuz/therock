@@ -1,3 +1,0 @@
-node: d6f6cb691863e9258034ab48c1dfce21689d5606
-node-date: 2026-09-07T18:34:04-05:00
-describe-name: 
