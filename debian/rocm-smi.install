@@ -1,3 +1,3 @@
-usr/libexec/rocm_smi
-usr/bin/rocm-smi
-usr/share/doc/rocm-smi-lib/changelog.Debian.gz
+#usr/libexec/rocm_smi
+#usr/bin/rocm-smi
+#usr/share/doc/rocm-smi-lib/changelog.Debian.gz

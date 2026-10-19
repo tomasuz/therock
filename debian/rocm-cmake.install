@@ -1,2 +1,2 @@
-usr/share/rocm/cmake
-usr/share/rocmcmakebuildtools
+#usr/share/rocm/cmake
+#usr/share/rocmcmakebuildtools
