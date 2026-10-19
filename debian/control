@@ -95,8 +95,10 @@ Build-Depends:
 # libsimde-dev
 # lit -> llvm-lit -> llvm-tools
 # TODO third-party/sysdeps/linux/
- rocm-cmake,
- libhalf-dev,
+# base:
+# rocm-cmake,
+# libhalf-dev,
+  amd-smi,
 Standards-Version: 4.7.4
 Homepage: https://github.com/rocm/therock
 Vcs-Browser: https://salsa.debian.org/rocm-team/therock

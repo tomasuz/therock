@@ -116,9 +116,18 @@ override_dh_auto_configure:
 	[ ! -d compiler/spirv-llvm-translator ] || rmdir compiler/spirv-llvm-translator
 	[ -L compiler/amd-llvm ] || ln -s ../compiler--spirv-llvm-translator compiler/spirv-llvm-translator
 	# Configure
+	# Disable third party
 	perl -pi -e "s/add_subdirectory\(third-party/#add_subdirectory\(third-party/g" CMakeLists.txt
+	# Fix dependancies
 	perl -pi -e "s/therock-msgpack-cxx//" ./core/CMakeLists.txt
+	perl -pi -e "s/therock-googletest//" ./core/CMakeLists.txt
+	perl -pi -e "s/therock-simde//" ./core/CMakeLists.txt
 	perl -pi -e "s/therock-msgpack-cxx//" ./math-libs/BLAS/CMakeLists.txt
+	# Fix spirv 
+	perl -pi -e '$$_ .= q{set(LLVM_SPIRV_BUILD_EXTERNAL OFF)} . "\n" . q{set(LLVM_EXTERNAL_SPIRV_HEADERS_SOURCE_DIR "/usr/include/spirv")} . "\n" if $$. == 1'  compiler/spirv-llvm-translator/CMakeLists.txt
+	# Fix amdsmi
+	perl -pi -e '$$_ .= q{set(THEROCK_ENABLE_CORE_AMDSMI OFF)} . "\n" if $$. == 2'  core/CMakeLists.txt
+	# Fix rocprofiler-register
 	perl -pi -e "s/add_subdirectory\(external/#add_subdirectory\(external/" ./rocm-systems/projects/rocprofiler-register/CMakeLists.txt
 	perl -pi -e "s/add_subdirectory\(source/#add_subdirectory\(source/" ./rocm-systems/projects/rocprofiler-register/CMakeLists.txt
 	dh_auto_configure -- $(CMAKE_FLAGS)
