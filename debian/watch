@@ -12,7 +12,7 @@ Dversionmangle: s/\+ds//
 Oversionmangle: s/(.*)/$1+ds/
 Version-Constraint: same
 
-#Component: compiler+hipify
+#Component: compiler--hipify
 #Template: GitHub
 #Dist: https://github.com/rocm/hipify.git
 #Dversionmangle: s/\+ds//
@@ -47,12 +47,12 @@ Dversionmangle: s/\+ds//
 Oversionmangle: s/(.*)/$1+ds/
 Version-Constraint: same
 
-#Component: compiler+spirv-llvm-translator
-#Template: GitHub
-#Dist: https://github.com/rocm/spirv-llvm-translator.git
-#Dversionmangle: s/\+ds//
-#Oversionmangle: s/(.*)/$1+ds/
-#Version-Constraint: same
+Component: compiler--spirv-llvm-translator
+Template: GitHub
+Dist: https://github.com/rocm/spirv-llvm-translator.git
+Dversionmangle: s/\+ds//
+Oversionmangle: s/(.*)/$1+ds/
+Version-Constraint: same
 
 #Component: debug-tools+rocgdb+source
 #Template: GitHub
