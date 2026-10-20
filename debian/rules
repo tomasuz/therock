@@ -5,7 +5,7 @@
 #export DH_VERBOSE = 1
 
 # See FEATURE AREAS in dpkg-buildflags(1).
-export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+##export DEB_BUILD_MAINT_OPTIONS = hardening=+all
 
 # See ENVIRONMENT in dpkg-buildflags(1).
 # Package maintainers to append CFLAGS.
@@ -16,7 +16,7 @@ export DEB_BUILD_MAINT_OPTIONS = hardening=+all
 # Disable CF protection (incompatible with amd-llvm)
 # see man dpkg-buildflags 
 ## Needed for compilers
-##export DEB_BUILD_MAINT_OPTIONS = hardening=-branch,-stackclash,-stackprotectorstrong,-stackprotector reproducible=-fixfilepath,-fixdebugpath
+export DEB_BUILD_MAINT_OPTIONS = hardening=-branch,-stackclash,-stackprotectorstrong,-stackprotector reproducible=-fixfilepath,-fixdebugpath
 
 CMAKE_FLAGS_THEROCK_DISABLE = \
   -DTHEROCK_ENABLE_ALL=OFF \
