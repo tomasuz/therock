@@ -1,2 +1,2 @@
-usr/lib/*/librocm-core.so.*
+usr/lib/librocm-core.so.*
 usr/libexec/rocm-core

@@ -286,3 +286,16 @@ Description: C++ library for half precision floating point arithmetics
   * IEEE 754 conformant data representation
   * Integrating well with existing floating point types
   * Single header file simple to include, no building required
+
+Package: libllvm-rocm
+Architecture: amd64
+Section: libs
+Depends: ${misc:Depends}, ${shlibs:Depends}
+Pre-Depends: ${misc:Pre-Depends}
+Description: Modular compiler and toolchain technologies, runtime library
+ LLVM is a collection of libraries and tools that make it easy to build
+ compilers, optimizers, just-in-time code generators, and many other
+ compiler-related programs.
+ .
+ This package contains the LLVM runtime library.
+
