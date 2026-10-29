@@ -1,0 +1,4 @@
+usr/include/CL
+usr/lib/opencl/libamdocl64.so
+usr/lib/libcltrace.so
+usr/lib/libOpenCL.so

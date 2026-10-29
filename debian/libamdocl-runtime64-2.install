@@ -1,0 +1,6 @@
+usr/lib/opencl/libamdocl64.so.*
+usr/lib/libOpenCL.so.*
+usr/lib/rocmmod
+usr/bin/clinfo
+usr/etc/OpenCL/vendors/amdocl64.icd
+usr/etc/ld.so.conf.d/10-rocm-opencl.conf
