@@ -1,6 +1,6 @@
-usr/lib/opencl/libamdocl64.so.*
-usr/lib/libOpenCL.so.*
-usr/lib/rocmmod
+usr/lib/opencl/libamdocl64.so.* usr/lib/${DEB_HOST_MULTIARCH}/opencl/
+usr/lib/libOpenCL.so.* usr/lib/${DEB_HOST_MULTIARCH}/
+usr/lib/rocmmod usr/lib/${DEB_HOST_MULTIARCH}/
 usr/bin/clinfo
-usr/etc/OpenCL/vendors/amdocl64.icd
-usr/etc/ld.so.conf.d/10-rocm-opencl.conf
+usr/etc/OpenCL/vendors/amdocl64.icd usr/lib/opencl/etc/OpenCL/vendors/amdocl64.icd
+usr/etc/ld.so.conf.d/10-rocm-opencl.conf usr/lib/opencl/etc/ld.so.conf.d/10-rocm-opencl.conf

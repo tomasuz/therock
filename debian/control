@@ -113,7 +113,7 @@ Depends:
  librocprofiler-register-dev,
  liboam-dev,
  librocm-smi-dev,
- ${misc:Depends},
+ ${misc:Depends}
 Description: AMD ROCm software - libraries
  ROCm is an open-source stack, composed primarily of open-source
  software, designed for graphics processing unit (GPU) computation.
@@ -128,7 +128,7 @@ Architecture: any
 Multi-Arch: same
 Depends:
  ${shlibs:Depends},
- ${misc:Depends},
+ ${misc:Depends}
 Description: AMD ROCm software
  ROCm is an open-source stack, composed primarily of open-source
  software, designed for graphics processing unit (GPU) computation.
@@ -142,7 +142,7 @@ Architecture: amd64 arm64
 Depends:
  python3:any,
  ${shlibs:Depends},
- ${misc:Depends},
+ ${misc:Depends}
 Description: provides methods to get information about installed ROCm
  rocm-core can be used to get a ROCm release version in addition to other
  base information like install path.
@@ -156,7 +156,7 @@ Section: libdevel
 Architecture: amd64 arm64
 Depends:
  librocm-core1 (= ${binary:Version}),
- ${misc:Depends},
+ ${misc:Depends}
 Description: provides methods to get information about installed ROCm - headers
  rocm-core can be used to get a ROCm release version in addition to other
  base information like install path.
@@ -168,8 +168,9 @@ Description: provides methods to get information about installed ROCm - headers
  This package provides the librocm-core1 development headers
 
 Package: librocprofiler-register0
-Section: libs
 Architecture: amd64 arm64
+Section: libs
+Multi-Arch: same
 Depends:
  python3:any,
  ${shlibs:Depends},
@@ -186,7 +187,7 @@ Section: libdevel
 Architecture: amd64 arm64
 Depends:
  librocprofiler-register0 (= ${binary:Version}),
- ${misc:Depends},
+ ${misc:Depends}
 Description: helper library for performance analysis - headers
  coordinates the modification of the intercept API table(s) of the
  HSA/HIP/ROCTx runtime libraries by the ROCprofiler (v2) library.
@@ -234,7 +235,7 @@ Section: libdevel
 Depends: ${misc:Depends},
          librocm-smi64-1 (= ${binary:Version}),
          liboam-dev (= ${binary:Version}),
-         libdrm-dev,
+         libdrm-dev
 Description: ROCm System Management Interface (ROCm SMI) library headers
  ROCm SMI is part of the ROCm software stack. It is a C library for Linux
  that provides a user-space interface for applications to monitor and
@@ -287,76 +288,69 @@ Description: C++ library for half precision floating point arithmetics
   * Integrating well with existing floating point types
   * Single header file simple to include, no building required
 
-Package: libamd-comgr3
-Architecture: amd64 arm64 ppc64el
-Section: libs
-Depends: ${misc:Depends},
-         ${shlibs:Depends},
-         libclang-common-22-dev
-Multi-Arch: same
-Description: ROCm code object manager
- The Code Object Manager is a shared library which provides operations for
- creating and inspecting LLVM code objects. See the documentation in the
- header file /usr/include/amd_comgr/amd_comgr.h .
+#Package: libamd-comgr3
+#Architecture: amd64 arm64
+#Section: libs
+#Depends: ${misc:Depends},
+#         ${shlibs:Depends},
+#Multi-Arch: same
+#Description: ROCm code object manager
+# The Code Object Manager is a shared library which provides operations for
+# creating and inspecting LLVM code objects. See the documentation in the
+# header file /usr/include/amd_comgr/amd_comgr.h .
 
-Package: libamd-comgr-dev
-Architecture: amd64 arm64 ppc64el
-Section: libdevel
-Depends: libamd-comgr3 (= ${binary:Version}),
-         ${misc:Depends},
-         ${shlibs:Depends}
-Description: ROCm code object manager - development package
- The Code Object Manager is a shared library which provides operations for
- creating and inspecting LLVM code objects. See the documentation in the
- header file /usr/include/amd_comgr/amd_comgr.h .
- .
- This package contains the development files.
+#Package: libamd-comgr-dev
+#Architecture: amd64 arm64
+#Section: libdevel
+#Depends: libamd-comgr3 (= ${binary:Version}),
+#         ${misc:Depends},
+#         ${shlibs:Depends}
+#Description: ROCm code object manager - development package
+# The Code Object Manager is a shared library which provides operations for
+# creating and inspecting LLVM code objects. See the documentation in the
+# header file /usr/include/amd_comgr/amd_comgr.h .
+# .
+# This package contains the development files.
                                                   
-Package: hipcc
-Section: devel
-Architecture: amd64 arm64 ppc64el
-Depends: ${misc:Depends},
-         ${shlibs:Depends},
-         clang-22,
-         llvm-22,
-         lld-22,
-         clang-tools-22,
-         libclang-rt-22-dev,
-         rocm-device-libs-22 (= ${binary:Version}),
-         rocminfo (>= 7.1.0~),
-         libamdhip64-dev (>= 7.1.0~),
-         libstdc++-16-dev
-Description: C++ Runtime API and Kernel Language for AMD and NVIDIA GPUs
- HIP (Heterogeneous Interface for Portability) is a C++ Runtime API and Kernel
- Language that allows developers to create portable applications for AMD and
- NVIDIA GPUs from single source code.
- .
- Key features include:
- .
-  * HIP is very thin and has little or no performance impact over coding
-    directly in CUDA mode;
-  * HIP allows coding in a single-source C++ programming language including
-    features such as templates, C++11 lambdas, classes, namespaces, and more;
-  * HIP allows developers to use the "best" development environment and tools
-    on each target platform;
-  * the HIPify tools automatically convert source from CUDA to HIP;
-  * developers can specialize for the platform (CUDA or AMD) to tune for
-    performance or handle tricky cases.
- .
- New projects can be developed directly in the portable HIP C++ language and
- can run on either NVIDIA or AMD platforms.  Additionally, HIP provides porting
- tools which make it easy to port existing CUDA codes to the HIP layer, with no
- loss of performance as compared to the original CUDA application.  HIP is not
- intended to be a drop-in replacement for CUDA, and developers should expect to
- do some manual coding and performance tuning work to complete the port.
- .
- This package provides the compiler to compile the HIP source programs.
+#Package: hipcc
+#Section: devel
+#Architecture: amd64 arm64
+#Depends: ${misc:Depends},
+#         ${shlibs:Depends},
+#         rocminfo (>= 7.1.0~),
+#         libamdhip64-dev (>= 7.1.0~)
+#Description: C++ Runtime API and Kernel Language for AMD and NVIDIA GPUs
+# HIP (Heterogeneous Interface for Portability) is a C++ Runtime API and Kernel
+# Language that allows developers to create portable applications for AMD and
+# NVIDIA GPUs from single source code.
+# .
+# Key features include:
+# .
+#  * HIP is very thin and has little or no performance impact over coding
+#    directly in CUDA mode;
+#  * HIP allows coding in a single-source C++ programming language including
+#    features such as templates, C++11 lambdas, classes, namespaces, and more;
+#  * HIP allows developers to use the "best" development environment and tools
+#    on each target platform;
+#  * the HIPify tools automatically convert source from CUDA to HIP;
+#  * developers can specialize for the platform (CUDA or AMD) to tune for
+#    performance or handle tricky cases.
+# .
+# New projects can be developed directly in the portable HIP C++ language and
+# can run on either NVIDIA or AMD platforms.  Additionally, HIP provides porting
+# tools which make it easy to port existing CUDA codes to the HIP layer, with no
+# loss of performance as compared to the original CUDA application.  HIP is not
+# intended to be a drop-in replacement for CUDA, and developers should expect to
+# do some manual coding and performance tuning work to complete the port.
+# .
+# This package provides the compiler to compile the HIP source programs.
 
 Package: libamdhip64-7
 Section: libs
-Architecture: amd64 arm64 ppc64el
+Architecture: amd64 arm64
 Multi-Arch: same
-Depends: libamd-comgr3 (>= 7.2.0~), ${misc:Depends}, ${shlibs:Depends}
+Depends: ${misc:Depends},
+         ${shlibs:Depends}
 Description: HIP runtime for AMD GPUs - library
  The libamdhip64 library provides the implementation of the Heterogeneous
  Interface for Portability (HIP) runtime for AMD GPUs. It is a foundational
@@ -367,13 +361,9 @@ Description: HIP runtime for AMD GPUs - library
 
 Package: libamdhip64-dev
 Section: libdevel
-Architecture: amd64 arm64 ppc64el
+Architecture: amd64 arm64
 Suggests: hip-utils, hipcc
-Depends: libamd-comgr-dev,
-         libamdhip64-7 (= ${binary:Version}),
-         libhiprtc-builtins7 (= ${binary:Version}),
-         libhiprtc7 (= ${binary:Version}),
-         libhsa-runtime-dev,
+Depends: libamdhip64-7 (= ${binary:Version}),
          ${misc:Depends},
          ${perl:Depends}
 Description: HIP runtime for AMD GPUs - headers
@@ -391,7 +381,7 @@ Description: HIP runtime for AMD GPUs - headers
  This package provides HIP runtime headers.
 
 Package: libhsa-runtime64-1
-Architecture: amd64 arm64 ppc64el
+Architecture: amd64 arm64
 Multi-Arch: same
 Section: libs
 Depends: ${misc:Depends},
@@ -402,7 +392,7 @@ Description: HSA Runtime API and runtime for ROCm
  to launch compute kernels to available HSA ROCm kernel agents.
 
 Package: libhsa-runtime-dev
-Architecture: amd64 arm64 ppc64el
+Architecture: amd64 arm64
 Multi-Arch: same
 Section: libdevel
 Depends: libhsa-runtime64-1 (= ${binary:Version}),
@@ -415,8 +405,7 @@ Description: HSA Runtime API and runtime for ROCm - development files
  This package contains the development headers.
 
 Package: libamdocl-runtime64-2
-Architecture: amd64 arm64 ppc64el
-Multi-Arch: same
+Architecture: amd64 arm64
 Section: libs
 Depends: ${misc:Depends},
          ${shlibs:Depends}
@@ -433,12 +422,11 @@ Description: AMD OpenCL Runtime API and runtime for ROCm
  A compatible AMD GPU and the ROCm kernel driver are required for use.
 
 Package: libamdocl-dev
-Architecture: amd64 arm64 ppc64el
+Architecture: amd64 arm64
 Multi-Arch: same
 Section: libdevel
 Depends: libamdocl-runtime64-2 (= ${binary:Version}),
-         ${misc:Depends},
-         ${shlibs:Depends}
+         ${misc:Depends}
 Description: AMD OpenCL Runtime API and runtime for ROCm - development files
  This package provides the AMD implementation of the OpenCL (Open Computing
  Language) API, built on top of the ROCm software platform. It allows
@@ -453,9 +441,9 @@ Description: AMD OpenCL Runtime API and runtime for ROCm - development files
 
 Package: libhiprtc7
 Section: libs
-Architecture: amd64 arm64 ppc64el
-Multi-Arch: same
-Depends: ${misc:Depends}, ${shlibs:Depends}
+Architecture: amd64 arm64
+Depends: ${misc:Depends},
+         ${shlibs:Depends}
 Description: HIP runtime compilation library
  HIP Runtime Compilation (HIPRTC) enables programs to dynamically compile GPU
  kernels from source at runtime using the HIPRTC interface. The HIPRTC
@@ -466,9 +454,10 @@ Description: HIP runtime compilation library
 
 Package: libhiprtc-builtins7
 Section: libs
-Architecture: amd64 arm64 ppc64el
+Architecture: amd64 arm64
 Multi-Arch: same
-Depends: ${misc:Depends}, ${shlibs:Depends}
+Depends: ${misc:Depends},
+         ${shlibs:Depends}
 Description: HIP runtime compilation library - builtins
  HIP Runtime Compilation (HIPRTC) enables programs to dynamically compile GPU
  kernels from source at runtime using the HIPRTC interface. The HIPRTC
@@ -477,7 +466,246 @@ Description: HIP runtime compilation library - builtins
  .
  This package provides the HIPRTC builtins library.
 
-Package: libamd-llvm
+# On Ubuntu src:llvm-toolchain-rocm is from https://github.com/ROCm/llvm-project.git
+# binaries package :
+# clang-rocm
+# clang-tools-rocm
+# clang-format-rocm
+# clang-tidy-rocm
+# libclang1-rocm
+# libclang-rocm-dev
+# libclang-common-rocm-dev
+# libclang-rt-rocm-dev
+# libclang-cpp-rocm
+# libclang-cpp-rocm-dev
+# libllvm-rocm
+# llvm-rocm-linker-tools
+# llvm-rocm
+# llvm-rocm-runtime
+# llvm-rocm-dev
+# llvm-rocm-tools
+# lld-rocm
+# liblld-rocm
+# liblld-rocm-dev
+# hipcc-rocm
+# amd-device-libs-rocm
+# libamd-comgr3-rocm
+# libamd-comgr-rocm-dev
+# libomp-rocm
+# libomp-rocm-dev
+# On therock compiler/amd-llvm is submodule from https://github.com/ROCm/llvm-project.git
+##Package: libamd-llvm
+##Architecture: amd64 arm64
+##Section: libs
+##Depends: python3:any,
+##         ${misc:Depends},
+##         ${shlibs:Depends}
+##Pre-Depends: ${misc:Pre-Depends}
+##Description: Modular compiler and toolchain technologies, runtime library
+## LLVM is a collection of libraries and tools that make it easy to build
+## compilers, optimizers, just-in-time code generators, and many other
+## compiler-related programs.
+## .
+## This package contains the LLVM runtime library.
+
+# ------------- clang -------------
+
+Package: clang-rocm
+Architecture: amd64
+Depends: binutils,
+         libc6-dev,
+         libclang-common-rocm-dev (= ${binary:Version}),
+         libclang1-rocm (= ${binary:Version}),
+         libllvm-rocm (= ${binary:Version}),
+         ${dep:devlibs-objc},
+         ${dep:devlibs},
+         ${misc:Depends},
+         ${shlibs:Depends}
+Provides: c++-compiler, c-compiler, objc++-compiler, objc-compiler
+Recommends: clang-tools-rocm, llvm-rocm-dev
+Description: C, C++ and Objective-C compiler
+ Clang project is a C, C++, Objective C and Objective C++ front-end
+ based on the LLVM compiler. Its goal is to offer a replacement to the
+ GNU Compiler Collection (GCC).
+ .
+ Clang implements all of the ISO C++ 1998, 11, 14 and 17 standards and also
+ provides most of the support of C++20.
+
+Package: clang-tools-rocm
+Architecture: amd64
+Depends: clang-rocm (= ${binary:Version}),
+         python3,
+         ${misc:Depends},
+         ${shlibs:Depends}
+Description: clang-based tools for C/C++ developments
+ Clang project is a C, C++, Objective C and Objective C++ front-end
+ based on the LLVM compiler. Its goal is to offer a replacement to the
+ GNU Compiler Collection (GCC).
+ .
+ Clang implements all of the ISO C++ 1998, 11, 14 and 17 standards and also
+ provides most of the support of C++20.
+ .
+ This package contains some clang-based tools like scan-build, clang-cl, etc.
+
+Package: clang-format-rocm
+Architecture: amd64
+Depends: libllvm-rocm (= ${binary:Version}),
+         python3,
+         ${misc:Depends},
+         ${shlibs:Depends}
+Description: Tool to format C/C++/Obj-C code
+ Clang-format is both a library and a stand-alone tool with the goal of
+ automatically reformatting C++ sources files according to configurable
+ style guides. To do so, clang-format uses Clang's Lexer to transform an
+ input file into a token stream and then changes all the whitespace around
+ those tokens. The goal is for clang-format to both serve both as a user
+ tool (ideally with powerful IDE integrations) and part of other
+ refactoring tools, e.g. to do a reformatting of all the lines changed
+ during a renaming.
+ .
+ This package also provides vim and emacs plugins.
+
+Package: clang-tidy-rocm
+Architecture: amd64
+Depends: clang-tools-rocm,
+         libclang-common-rocm-dev (= ${binary:Version}),
+         libllvm-rocm (= ${binary:Version}),
+         python3,
+         python3-yaml,
+         ${misc:Depends},
+         ${shlibs:Depends}
+Description: clang-based C++ linter tool
+ Provide an extensible framework for diagnosing and fixing typical programming
+ errors, like style violations, interface misuse, or bugs that can be deduced
+ via static analysis. clang-tidy is modular and provides a convenient interface
+ for writing new checks.
+
+Package: libclang1-rocm
+Section: libs
+Architecture: amd64
+Depends: ${misc:Depends}, ${shlibs:Depends}
+Pre-Depends: ${misc:Pre-Depends}
+Description: C interface to the Clang library
+ Clang project is a C, C++, Objective C and Objective C++ front-end
+ based on the LLVM compiler. Its goal is to offer a replacement to the
+ GNU Compiler Collection (GCC).
+ .
+ Clang implements all of the ISO C++ 1998, 11, 14 and 17 standards and also
+ provides most of the support of C++20.
+ .
+ This package contains the Clang library.
+ .
+ The C Interface to Clang provides a relatively small API that exposes
+ facilities for parsing source code into an abstract syntax tree (AST),
+ loading already-parsed ASTs, traversing the AST, associating physical source
+ locations with elements within the AST, and other facilities that support
+ Clang-based development tools.
+
+Package: libclang-rocm-dev
+Architecture: amd64
+Section: libdevel
+Depends: libclang-common-rocm-dev (= ${binary:Version}),
+         libclang1-rocm (= ${binary:Version}),
+         ${dep:devlibs-objc},
+         ${dep:devlibs},
+         ${misc:Depends},
+         ${shlibs:Depends}
+Description: Clang library - Development package
+ Clang project is a C, C++, Objective C and Objective C++ front-end
+ based on the LLVM compiler. Its goal is to offer a replacement to the
+ GNU Compiler Collection (GCC).
+ .
+ Clang implements all of the ISO C++ 1998, 11, 14 and 17 standards and also
+ provides most of the support of C++20.
+ .
+ This package contains the Clang headers to develop extensions over
+ libclang1-rocm.
+
+Package: libclang-common-rocm-dev
+Architecture: amd64
+Section: libdevel
+Depends: ${misc:Depends}, ${shlibs:Depends}
+Recommends: libclang-rt-rocm-dev
+Description: Clang library - Common development package
+ Clang project is a C, C++, Objective C and Objective C++ front-end
+ based on the LLVM compiler. Its goal is to offer a replacement to the
+ GNU Compiler Collection (GCC).
+ .
+ Clang implements all of the ISO C++ 1998, 11, 14 and 17 standards and also
+ provides most of the support of C++20.
+ .
+ This package contains the Clang generic headers.
+
+# ------------- compiler-rt -------------
+
+Package: libclang-rt-rocm-dev
+Architecture: amd64
+Section: libdevel
+Depends: ${misc:Depends}, ${shlibs:Depends}
+Description: Compiler-rt - development package
+ This package provides various libraries:
+ .
+   * builtins - Simple libraries that provide implementation of the
+     low-level target-specific hooks required by code generation
+     and other runtime components.
+   * sanitizer runtimes - AddressSanitizer, ThreadSanitizer,
+     UndefinedBehaviorSanitizer, MemorySanitizer, LeakSanitizer
+     DataFlowSanitizer, etc
+   * profile - Library which is used to collect coverage information.
+
+# ------------- clang libraries -------------
+
+Package: libclang-cpp-rocm
+Section: libs
+Architecture: amd64
+Depends: libllvm-rocm (= ${binary:Version}), ${misc:Depends}, ${shlibs:Depends}
+Pre-Depends: ${misc:Pre-Depends}
+Description: C++ interface to the Clang library
+ Clang project is a C, C++, Objective C and Objective C++ front-end
+ based on the LLVM compiler. Its goal is to offer a replacement to the
+ GNU Compiler Collection (GCC).
+ .
+ Clang implements all of the ISO C++ 1998, 11, 14 and 17 standards and also
+ provides most of the support of C++20.
+ .
+ This package contains the Clang C++ library.
+ .
+ The C++ Interface to Clang provides an API that exposes
+ facilities for parsing source code into an abstract syntax tree (AST),
+ loading already-parsed ASTs, traversing the AST, associating physical source
+ locations with elements within the AST, and other facilities that support
+ Clang-based development tools.
+
+Package: libclang-cpp-rocm-dev
+Architecture: amd64
+Section: libdevel
+Depends: libclang-cpp-rocm (= ${binary:Version}),
+         ${dep:devlibs},
+         ${misc:Depends},
+         ${shlibs:Depends}
+# Move of libclang-cpp.so into libclang-cpp20.dev
+Description: C++ interface to the Clang library
+ Clang project is a C, C++, Objective C and Objective C++ front-end
+ based on the LLVM compiler. Its goal is to offer a replacement to the
+ GNU Compiler Collection (GCC).
+ .
+ Clang implements all of the ISO C++ 1998, 11, 14 and 17 standards and also
+ provides most of the support of C++20.
+ .
+ This package contains the Clang C++ library.
+ .
+ The C++ Interface to Clang provides an API that exposes
+ facilities for parsing source code into an abstract syntax tree (AST),
+ loading already-parsed ASTs, traversing the AST, associating physical source
+ locations with elements within the AST, and other facilities that support
+ Clang-based development tools.
+ .
+ This package contains symlinks without a version number, which needed by
+ linker at build time.
+
+# ------------- LLVM -------------
+
+Package: libllvm-rocm
 Architecture: amd64
 Section: libs
 Depends: ${misc:Depends}, ${shlibs:Depends}
@@ -489,3 +717,257 @@ Description: Modular compiler and toolchain technologies, runtime library
  .
  This package contains the LLVM runtime library.
 
+Package: llvm-rocm-linker-tools
+Architecture: amd64
+Depends: ${misc:Depends}, ${shlibs:Depends}
+Description: Modular compiler and toolchain technologies - Plugins
+ LLVM is a collection of libraries and tools that make it easy to build
+ compilers, optimizers, just-in-time code generators, and many other
+ compiler-related programs.
+ .
+ This package contains the LLVMgold and LLVMPolly linker plugins.
+
+Package: llvm-rocm
+Architecture: amd64
+Depends: llvm-rocm-linker-tools (= ${binary:Version}),
+         llvm-rocm-runtime (= ${binary:Version}),
+         ${misc:Depends},
+         ${shlibs:Depends}
+Recommends: llvm-rocm-dev
+Description: Modular compiler and toolchain technologies
+ LLVM is a collection of libraries and tools that make it easy to build
+ compilers, optimizers, just-in-time code generators, and many other
+ compiler-related programs.
+ .
+ LLVM uses a single, language-independent virtual instruction set both
+ as an offline code representation (to communicate code between
+ compiler phases and to run-time systems) and as the compiler internal
+ representation (to analyze and transform programs). This persistent
+ code representation allows a common set of sophisticated compiler
+ techniques to be applied at compile-time, link-time, install-time,
+ run-time, or "idle-time" (between program runs).
+ .
+ The strengths of the LLVM infrastructure are its extremely
+ simple design (which makes it easy to understand and use),
+ source-language independence, powerful mid-level optimizer, automated
+ compiler debugging support, extensibility, and its stability and
+ reliability. LLVM is currently being used to host a wide variety of
+ academic research projects and commercial projects. LLVM includes C
+ and C++ front-ends, a front-end for a Forth-like language (Stacker),
+ a young scheme front-end, and Java support is in development. LLVM can
+ generate code for X96, SparcV10, PowerPC or many other architectures.
+
+Package: llvm-rocm-runtime
+Architecture: amd64
+Depends: ${misc:Depends}, ${shlibs:Depends}
+Recommends: binfmt-support | systemd
+Description: Modular compiler and toolchain technologies, IR interpreter
+ LLVM is a collection of libraries and tools that make it easy to build
+ compilers, optimizers, just-in-time code generators, and many other
+ compiler-related programs.
+ .
+ LLVM uses a single, language-independent virtual instruction set both
+ as an offline code representation (to communicate code between
+ compiler phases and to run-time systems) and as the compiler internal
+ representation (to analyze and transform programs). This persistent
+ code representation allows a common set of sophisticated compiler
+ techniques to be applied at compile-time, link-time, install-time,
+ run-time, or "idle-time" (between program runs).
+ .
+ This package provides the minimal required to execute programs in LLVM
+ format.
+
+Package: llvm-rocm-dev
+Architecture: amd64
+Depends: libclang-cpp-rocm (= ${binary:Version}),
+         libffi-dev,
+         libllvm-rocm (= ${binary:Version}),
+         libncurses-dev,
+         libxml2-dev,
+         libz3-dev [!sh4],
+         llvm-rocm (= ${binary:Version}),
+         llvm-rocm-tools (= ${binary:Version}),
+         ${misc:Depends},
+         ${shlibs:Depends}
+Description: Modular compiler and toolchain technologies, libraries and headers
+ LLVM is a collection of libraries and tools that make it easy to build
+ compilers, optimizers, just-in-time code generators, and many other
+ compiler-related programs.
+ .
+ LLVM uses a single, language-independent virtual instruction set both
+ as an offline code representation (to communicate code between
+ compiler phases and to run-time systems) and as the compiler internal
+ representation (to analyze and transform programs). This persistent
+ code representation allows a common set of sophisticated compiler
+ techniques to be applied at compile-time, link-time, install-time,
+ run-time, or "idle-time" (between program runs).
+ .
+ This package provides the libraries and headers to develop applications
+ using llvm.
+
+Package: llvm-rocm-tools
+Architecture: amd64
+Depends: python3,
+         python3-pygments,
+         python3-yaml,
+         ${misc:Depends},
+         ${shlibs:Depends}
+# Because of yaml-bench
+Description: Modular compiler and toolchain technologies, tools
+ LLVM is a collection of libraries and tools that make it easy to build
+ compilers, optimizers, just-in-time code generators, and many other
+ compiler-related programs.
+ .
+ LLVM uses a single, language-independent virtual instruction set both
+ as an offline code representation (to communicate code between
+ compiler phases and to run-time systems) and as the compiler internal
+ representation (to analyze and transform programs). This persistent
+ code representation allows a common set of sophisticated compiler
+ techniques to be applied at compile-time, link-time, install-time,
+ run-time, or "idle-time" (between program runs).
+ .
+ This package provides tools for testing.
+
+# ------------- lld -------------
+
+Package: lld-rocm
+Architecture: amd64
+Depends: libllvm-rocm (= ${binary:Version}), ${misc:Depends}, ${shlibs:Depends}
+Pre-Depends: ${misc:Pre-Depends}
+Description: LLVM-based linker
+ LLD is a new, high-performance linker. It is built as a set of reusable
+ components which highly leverage existing libraries in the larger LLVM
+ Project.
+
+Package: liblld-rocm
+Architecture: amd64
+Depends: libllvm-rocm (= ${binary:Version}), ${misc:Depends}, ${shlibs:Depends}
+Pre-Depends: ${misc:Pre-Depends}
+Section: libs
+Description: LLVM-based linker, library
+ LLD is a new, high-performance linker. It is built as a set of reusable
+ components which highly leverage existing libraries in the larger LLVM
+ Project.
+ .
+ This package contains the LLD runtime library.
+
+Package: liblld-rocm-dev
+Section: libdevel
+Architecture: amd64
+Depends: liblld-rocm (= ${binary:Version}),
+         libzstd-dev,
+         lld-rocm (= ${binary:Version}),
+         zlib1g-dev,
+         ${misc:Depends},
+         ${shlibs:Depends}
+Pre-Depends: ${misc:Pre-Depends}
+Description: LLVM-based linker, header files
+ LLD is a new, high-performance linker. It is built as a set of reusable
+ components which highly leverage existing libraries in the larger LLVM
+ Project.
+ .
+ This package provides the header files to build extension over lld.
+
+# ------------- hipcc -------------
+
+Package: hipcc-rocm
+Architecture: amd64
+Depends: amd-device-libs-rocm (= ${binary:Version}),
+         clang-rocm (= ${binary:Version}),
+         clang-tools-rocm (= ${binary:Version}),
+         libamdhip64-dev,
+         libclang-rt-rocm-dev,
+         lld-rocm,
+         llvm-rocm,
+         rocminfo,
+         ${misc:Depends},
+         ${shlibs:Depends}
+Pre-Depends: ${misc:Pre-Depends}
+Conflicts: hipcc
+Description: HIP compiler wrapper
+ The Heterogeneous-computing Interface for Portability (HIP) API is a C++
+ runtime API and kernel language that lets developers create portable
+ applications running in heterogeneous systems, using CPUs and AMD GPUs or
+ NVIDIA GPUs from a single source code.
+ .
+ hipcc is a compiler driver utility that will call clang or nvcc, depending on
+ target, and pass the appropriate include and library options for the target
+ compiler and HIP infrastructure.
+
+# ------------- device-libs -------------
+
+Package: amd-device-libs-rocm
+Architecture: amd64
+Section: libdevel
+Depends: ${misc:Depends}, ${shlibs:Depends}
+Conflicts: rocm-device-libs
+Description: ROCm device libraries
+ This package contains a set of AMD-specific device-side language runtime
+ libraries.
+ .
+ Specifically:
+ .
+   * Open Compute library controls (oclc*)
+   * Open Compute Math library (ocml)
+   * Open Compute Kernel library (ockl)
+   * OpenCL built-in library (opencl)
+   * HIP built-in library (hip)
+   * Heterogeneous Compute built-in library (hc)
+
+# ------------- comgr -------------
+
+Package: libamd-comgr3-rocm
+Section: libs
+Architecture: amd64
+Depends: ${misc:Depends}, ${shlibs:Depends}
+Pre-Depends: ${misc:Pre-Depends}
+Conflicts: libamd-comgr3
+Description: Code Object Manager API libraries
+ The Comgr library provides APIs for compiling and inspecting AMDGPU code
+ objects.
+
+Package: libamd-comgr-rocm-dev
+Architecture: amd64
+Section: libdevel
+Depends: libamd-comgr3-rocm (= ${binary:Version}),
+         ${dep:devlibs-objc},
+         ${dep:devlibs},
+         ${misc:Depends},
+         ${shlibs:Depends}
+Conflicts: libamd-comgr-dev
+Description: Code Object Manager API libraries (development files)
+ The Comgr library provides APIs for compiling and inspecting AMDGPU code
+ objects.
+ .
+ This package provides the development library and header files used for
+ developing applications using the Code Object Manager API.
+
+# ------------- openmp -------------
+
+Package: libomp-rocm
+Section: libs
+Architecture: amd64
+Depends: ${misc:Depends}, ${shlibs:Depends}
+Pre-Depends: ${misc:Pre-Depends}
+Description: LLVM OpenMP runtime for ROCm
+ The runtime is the part of the OpenMP implementation that your code is
+ linked against, and that manages the multiple threads in an OpenMP program
+ while it is executing.
+ .
+ This package ships the ROCm-bundled libomp shared library under
+ /usr/lib/rocm/llvm/lib/, for running programs compiled with the ROCm
+ clang toolchain using -fopenmp.
+
+Package: libomp-rocm-dev
+Architecture: amd64
+Section: libdevel
+Depends: libomp-rocm (= ${binary:Version}), ${misc:Depends}, ${shlibs:Depends}
+Description: LLVM OpenMP runtime for ROCm - development package
+ The runtime is the part of the OpenMP implementation that your code is
+ linked against, and that manages the multiple threads in an OpenMP program
+ while it is executing.
+ .
+ This package ships the libomp.so linker symlink, the GNU/Intel
+ compatibility aliases (libgomp.so, libiomp5.so), the omp.h/ompx.h
+ headers, and the openmp CMake config file, for building OpenMP host
+ code against the ROCm clang toolchain.

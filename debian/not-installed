@@ -1,42 +1,33 @@
 #
 # therock
 #
-# rocm-cmake
+# extra license files
 usr/share/doc/rocm-cmake/LICENSE
-#
-# rocm-core
-#
-# oam
-#
-# rocm_smi
-#
 usr/share/doc/rocm-smi-lib/copyright
 usr/share/doc/rocm-smi-lib/LICENSE.md
-#
-# half
-#
 usr/share/doc/half/LICENSE.txt
-#
-# rocprofiler-register
-#
 usr/share/doc/rocprofiler-register/LICENSE.md
-#
-# TODO
-#
-usr/amdgcn
-usr/lib/cmake/clang/ClangConfig.cmake
-usr/lib/cmake/clang/ClangConfigVersion.cmake
-usr/bin/amdclang
-usr/bin/amdclang++
-usr/bin/amdclang-cl
-usr/bin/amdclang-cpp
-usr/bin/amdflang
-usr/bin/amdlld
-usr/bin/offload-arch
-usr/llvm
-usr/lib/cmake/AMDDeviceLibs/AMDDeviceLibsConfig.cmake
-usr/lib/cmake/lld/LLDConfig.cmake
-usr/lib/cmake/lld/LLDConfigVersion.cmake
-usr/lib/cmake/llvm/LLVMConfig.cmake
-usr/lib/cmake/llvm/LLVMConfigVersion.cmake
-usr/.info/version
+usr/lib/llvm/include/llvm/Support/LICENSE.TXT
+usr/share/doc/amd_comgr/LICENSE.txt.gz
+usr/share/doc/hip-asan/LICENSE.md
+usr/share/doc/hip/LICENSE.md
+usr/share/doc/hipcc/LICENSE.txt
+usr/share/doc/hipcc/copyright
+usr/share/doc/opencl-asan/LICENSE.md
+usr/share/doc/opencl/LICENSE.md
+usr/share/doc/rocminfo/License.txt
+usr/share/doc/rocr/LICENSE.md
+usr/share/doc/amd_comgr/LICENSE.txt
+usr/share/doc/hip-asan/LICENSE.md
+usr/share/doc/hip/LICENSE.md
+usr/share/doc/hipcc/LICENSE.txt
+usr/share/doc/opencl-asan/LICENSE.md
+usr/share/doc/opencl/LICENSE.md
+usr/share/doc/rocminfo/License.txt
+usr/share/doc/rocminfo/copyright
+usr/share/doc/rocr/LICENSE.md
+usr/share/doc/rocr/copyright
+# extra changelogs
+usr/share/doc/rocminfo/changelog.Debian.gz
+usr/share/doc/rocr/changelog.Debian.gz
+usr/share/doc/hipcc/changelog.Debian.gz

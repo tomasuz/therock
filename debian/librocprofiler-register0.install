@@ -1,2 +1,2 @@
-usr/lib/librocprofiler-register.so.0
-usr/lib/librocprofiler-register.so.0.*
+usr/lib/librocprofiler-register.so.0 usr/lib/${DEB_HOST_MULTIARCH}/
+usr/lib/librocprofiler-register.so.0.* usr/lib/${DEB_HOST_MULTIARCH}/

@@ -1,4 +1,6 @@
 #!/usr/bin/make -f
+include /usr/share/dpkg/pkg-info.mk
+include /usr/share/dpkg/architecture.mk
 
 # See debhelper(7) (uncomment to enable).
 # Output every command that modifies files on the build system.
@@ -17,6 +19,12 @@
 # see man dpkg-buildflags 
 ## Needed for compilers
 export DEB_BUILD_MAINT_OPTIONS = hardening=-branch,-stackclash,-stackprotectorstrong,-stackprotector reproducible=-fixfilepath,-fixdebugpath
+
+LLVM_VERSION           := 23
+LLVM_VERSION_FULL      := 23.0.0
+LLVM_VERSION_MINOR     := 0
+LLVM_VERSION_SUFFIX    := rocm10.1
+LLVM_VERSION_SNAPSHOT  := 0
 
 CMAKE_FLAGS_THEROCK_DISABLE = \
   -DTHEROCK_ENABLE_ALL=OFF \
@@ -51,7 +59,6 @@ CMAKE_FLAGS = \
   -DTHEROCK_VERBOSE=ON \
   -DTHEROCK_ENABLE_ALL=OFF \
   -DTHEROCK_ENABLE_CORE=ON \
-  -DTHEROCK_INSTALL_LIBDIR=lib/$(DEB_HOST_MULTIARCH) \
   -DTHEROCK_AMDGPU_FAMILIES=$(THEROCK_AMDGPU_FAMILIES) \
      -DCMAKE_C_COMPILER_LAUNCHER=ccache \
      -DCMAKE_CXX_COMPILER_LAUNCHER=ccache \
@@ -136,6 +143,19 @@ override_dh_auto_configure:
 		rocm-systems/projects/rocprofiler-register/cmake/rocprofiler_register_options.cmake
 	# Fix libelf (fixed in main current version)
 	cp debian/pre_hook_ROCR-Runtime.cmake core/
+	# Generate Install files as initially done in https://salsa.debian.org/rocm-team/llvm-toolchain-rocm
+	@echo "[SECTION START] generating install files"
+	for f in debian/*.in; do \
+		f2=$$(echo $$f | sed 's/\.in$$//' | sed -r 's/-?X\.Y/-rocm/' ); \
+		echo "$$f => $$f2"; \
+		sed -e "s|@LLVM_EPOCH@|$(LLVM_EPOCH)|g" \
+			-e "s|@LLVM_VERSION_FULL@|$(LLVM_VERSION_FULL)|g" \
+			-e "s|@LLVM_VERSION_MINOR@|$(LLVM_VERSION_MINOR)|g" \
+			-e "s|@LLVM_VERSION@|$(LLVM_VERSION)|g" \
+			-e "s|@LLVM_VERSION_SUFFIX@|$(LLVM_VERSION_SUFFIX)|g" \
+			-e "s|-\?X\.Y|-rocm|g" \
+		$$f > $$f2; \
+        done
 	dh_auto_configure -- $(CMAKE_FLAGS)
 
 override_dh_auto_test:
@@ -146,7 +166,11 @@ override_dh_auto_test:
 
 # disable dwz incompatible with clang debug info
 override_dh_dwz:
-	:
+	@echo "Skipping dh_dwz (DWARF5 not supported)"
+	#dh_dwz -X.hsaco -X.co
+
+override_dh_strip:
+	dh_strip -X.hsaco
 
 #override_dh_shlibdeps:
-#	dh_shlibdeps --exclude=hipify-clang
+#	dh_shlibdeps -l/usr/lib/llvm/lib -l/usr/lib/$(DEB_HOST_MULTIARCH)

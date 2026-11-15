@@ -1,26 +1,74 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Source: https://github.com/rocm/therock
-Files-Excluded: base/rocm-kpack/test_assets/bundled_binaries/*
- base/rocm-kpack/test_assets/ccob/ccob_gfx942_sample*.co
-Files-Excluded-rocm-systems: */shared/kpack/test_assets/bundled_binaries/*
+Upstream-Name: therock
+Files-Excluded-rocm-systems:
  */shared/kpack/test_assets/ccob/ccob_gfx942_sample*.co
  */shared/kpack/test_assets/bundled_binaries/*
  */projects/hip-tests/catch/unit/rtc/RtcConfig.json
- */projects/rocprofiler-systems/external/timemory/external/perfetto/ui/src/gen
-Upstream-Name: therock
-Upstream-Contact: <preferred name and address to reach the upstream project>
+Files-Excluded-compiler--amd-llvm:
+ */llvm/test/tools/llvm-readobj/COFF/Inputs/*exe*
+ */llvm/test/tools/llvm-profgen/X86/Inputs/*exe*
+ */llvm/test/tools/llvm-objdump/COFF/Inputs/*exe*
+ */llvm/test/tools/llvm-objdump/COFF/Inputs/*dll*
+ */llvm/test/Object/Inputs/invalid-coff-header-too-small
+ */lldb/unittests/SymbolFile/PDB/Inputs/*exe
+ */lldb/unittests/SymbolFile/DWARF/Inputs/*exe
+ */lld/test/COFF/Inputs/stub*mz
+ */llvm/test/tools/llvm-objcopy/ELF/Inputs/partitions.elf
+ */llvm/test/tools/llvm-dwarfdump/X86/Inputs/invalid.elf
+ */llvm/test/Object/Inputs/invalid-e_shnum.elf
+ */llvm/test/tools/llvm-xray/X86/Inputs/elf64-objcopied-instrmap.bin
+ */llvm/test/Object/Inputs/main-ret-zero-pe-i386.dll
+ */llvm/test/Object/Inputs/main-ret-zero-pe-i386.exe
+ */llvm/test/tools/llvm-objdump/X86/Inputs/disassemble.dll.coff-i386
+ */llvm/test/tools/llvm-objdump/X86/Inputs/internal.exe.coff-x86_64
+ */llvm/test/tools/llvm-readobj/COFF/Inputs/basereloc.obj.coff-i386
+ */llvm/test/tools/llvm-readobj/COFF/Inputs/coff-load-config-x64.dll
+ */llvm/test/tools/llvm-readobj/COFF/Inputs/coff-load-config-x86.dll
+ */llvm/test/tools/llvm-readobj/COFF/Inputs/export-arm.dll
+ */llvm/test/tools/llvm-readobj/COFF/Inputs/export-x64.dll
+ */llvm/test/tools/llvm-readobj/COFF/Inputs/export-x86.dll
+ */llvm/test/tools/llvm-readobj/COFF/Inputs/needed-libs.obj.coff-am64
+ */llvm/test/tools/llvm-symbolizer/Inputs/coff-dwarf.exe
+ */llvm/test/tools/llvm-symbolizer/Inputs/coff-exports.exe
+ */llvm/test/tools/llvm-symbolizer/pdb/Inputs/missing_pdb.exe
+ */llvm/test/tools/llvm-symbolizer/pdb/Inputs/test-columns.exe
+ */llvm/test/tools/llvm-symbolizer/pdb/Inputs/test.exe
+ */llvm/test/tools/sancov/X86/Inputs/test-windows_x86_64
+ */llvm/unittests/DebugInfo/PDB/Inputs/SimpleTest.exe
 
-Files:
- *
+Files: *
 Copyright:
  2017-2026, Advanced Micro Devices, Inc.
 License: Expat
 
 Files:
- base/half/*
+ base--half/*
 Copyright:
- 2012-2021, Christian Rau <rauy@users.sourceforge.net>
+ 2017-2026, Advanced Micro Devices, Inc.
 License: Expat
+Comment: TODO
+
+Files:
+ base--rocm-cmake/*
+Copyright:
+ 2017-2026, Advanced Micro Devices, Inc.
+License: Expat
+Comment: TODO
+
+Files:
+ compiler--amd-llvm/*
+Copyright:
+ 2017-2026, Advanced Micro Devices, Inc.
+License: Expat
+Comment: TODO
+
+Files:
+ compiler--spirv-llvm-translator/*
+Copyright:
+ 2017-2026, Advanced Micro Devices, Inc.
+License: Expat
+Comment: TODO
 
 Files:
  rocm-systems/*
@@ -74,10 +122,6 @@ Comment:
 Files:
  rocm-systems/projects/rocr-runtime/CMakeLists.txt
  rocm-systems/projects/rocr-runtime/cmake_modules/utils.cmake
- rocm-systems/projects/rocr-runtime/DEBIAN/Binary/postinst.in
- rocm-systems/projects/rocr-runtime/DEBIAN/Binary/prerm.in
- rocm-systems/projects/rocr-runtime/DEBIAN/Dev/postinst.in
- rocm-systems/projects/rocr-runtime/DEBIAN/Dev/prerm.in
  rocm-systems/projects/rocr-runtime/libhsakmt/cmake_modules/utils.cmake
  rocm-systems/projects/rocr-runtime/libhsakmt/include/impl/registers.h
  rocm-systems/projects/rocr-runtime/libhsakmt/include/impl/wddm/device.h
@@ -263,7 +307,6 @@ Files:
  rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/blit_shaders/blit_copyMisaligned.s
  rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/blit_shaders/blit_fill.s
  rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/blit_shaders/CMakeLists.txt
- rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/blit_shaders/create_blit_shader_header.sh
  rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/cache.cpp
  rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/default_signal.cpp
  rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/host_queue.cpp
@@ -282,7 +325,6 @@ Files:
  rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/svm_profiler.cpp
  rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/thunk_loader.cpp
  rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/trap_handler/CMakeLists.txt
- rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/trap_handler/create_trap_handler_header.sh
  rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/trap_handler/trap_handler_gfx12.s
  rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/trap_handler/trap_handler.s
  rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/util/atomic_helpers.h
@@ -492,7 +534,6 @@ Files:
  rocm-systems/projects/rocshmem/src/gda/ibv_core.hpp
  rocm-systems/projects/rocshmem/src/gda/ionic/ionic_dv.h
  rocm-systems/projects/rocshmem/src/gda/ionic/ionic_fw.h
- rocm-systems/projects/rocshmem/src/gda/mlx5/mlx5dv.h
 Copyright: 2014-2024, Advanced Micro Devices, Inc.
 License: GPL-2
 
@@ -573,7 +614,6 @@ License: BSD-2-clause
 
 Files:
  rocm-systems/projects/rocprofiler-systems/source/python/cmake/Modules/FindPyBind11Python.cmake
- rocm-systems/projects/rocprofiler-systems/examples/shmem/shmem_pingpong.c
 Copyright: 2017-2026, Advanced Micro Devices, Inc.
 License: BSD-3-clause
 
@@ -581,18 +621,6 @@ Files:
  rocm-systems/projects/rocprofiler-systems/source/python/gui/source/assets/fonts/opensans/*
 Copyright: 2017-2026, Advanced Micro Devices, Inc.
 License: Apache-2.0
-
-Files:
- rocm-systems/projects/rocprofiler-systems/source/lib/rocprof-sys/library/amd_smi.cpp
- rocm-systems/projects/rocprofiler-systems/source/lib/rocprof-sys/library/amd_smi.hpp
-Copyright: 2017-2026, Advanced Micro Devices, Inc.
-License: NCSA
-
-Files:
- rocm-systems/projects/rocprofiler-systems/scripts/update-license.sh
-Copyright: 2017-2026, Advanced Micro Devices, Inc.
-License: Expat or NCSA
-Comment: Dual licensed. Recipient may use under either license.
 
 Files:
  rocm-systems/projects/rocprofiler-systems/source/lib/rocprof-sys-rt/*
@@ -641,7 +669,6 @@ Copyright: 2019-2023, Advanced Micro Devices, Inc.
 License: Expat
 
 Files:
- rocm-systems/projects/rccl/ext-net/*
  rocm-systems/projects/rccl/pkg/*
 Copyright: 2015-2022, NVIDIA CORPORATION.
 License: BSD-3-Clause-Nvidia
@@ -688,16 +715,6 @@ Copyright:
 License: BSD-3-Clause-Nvidia
 
 Files:
- rocm-systems/projects/rccl/src/include/npkit/*
- rocm-systems/projects/rccl/src/misc/npkit.cc
-Copyright: 2021, Microsoft Corporation.
-License: Expat
-Comment: These files were contributed by Microsoft in
- https://github.com/ROCmSoftwarePlatform/rccl/pull/564
- They are also distributed as patches at https://github.com/microsoft/NPKit
- under the Expat license.
-
-Files:
  rocm-systems/projects/rccl/src/include/nvtx3/*
 Copyright: 2009-2020, NVIDIA Corporation.
 License: Apache-2.0
@@ -727,7 +744,6 @@ Files:
  rocm-systems/projects/rccl/tools/ib-test/*
  rocm-systems/projects/rccl/tools/rccl-prim-test/copy_kernel.h
  rocm-systems/projects/rccl/tools/topo_expl/include/*
- rocm-systems/projects/rccl/tools/topo_expl/utils.cpp
 Copyright:
  2019-2022, Advanced Micro Devices, Inc.
  2015-2022, NVIDIA CORPORATION.
@@ -743,8 +759,6 @@ Files:
  rocm-systems/projects/rccl/tools/rccl-prim-test/rccl_prim_test.cpp
  rocm-systems/projects/rccl/tools/scripts/topo_val.sh
  rocm-systems/projects/rccl/tools/topo_expl/include/model.h
- rocm-systems/projects/rccl/tools/topo_expl/model.cpp
- rocm-systems/projects/rccl/tools/topo_expl/topo_expl.cpp
 Copyright: 2019-2022, Advanced Micro Devices, Inc.
 License: Expat
 
@@ -847,22 +861,24 @@ Copyright:
  2025, Tim Flink <Tim.Flink@amd.com> (From rocm-core)
  2020-2022, Norbert Preining <norbert@preining.info> (From rocm-smi-lib)
  2020, Norbert Preining <norbert@preining.info> (From rocm-cmake)
- 2021-2022, Maxime Chambonnet <maxzor@maxzor.eu> (From rocm-smi-lib)
- 2021, 2022, Maxime Chambonnet <maxzor@maxzor.eu> (From rocm-cmake)
- 2022-2024, Étienne Mollier <emollier@debian.org> (From rocm-smi-lib)
- 2021, 2022, Étienne Mollier <emollier@debian.org> (From rocm-cmake)
+ 2021-2022, Maxime Chambonnet <maxzor@maxzor.eu> (From rocm-smi-lib,rocm-cmake)
+ 2022-2024, Étienne Mollier <emollier@debian.org> (From rocm-smi-lib,rocm-cmake)
  2024, Xuanteng Huang <xuanteng.huang@outlook.com> (Fprm rocm-smi-lib)
- 2023, Christian Kastner <ckk@debian.org> (From half)
- 2025, Christian Kastner <ckk@debian.org> (From rocm-cmake)
- 2024, Cordell Bloor <cgmb@slerp.xyz> (From rocm-cmake)
+ 2023-2025, Christian Kastner <ckk@debian.org> (From half,rocm-cmake)
  2024, Cordell Bloor <cgmb@slerp.xyz> (From rocm-cmake)
  2025, Cordell Bloor <cgmb@debian.org> (Fprm rocm-smi-lib)
  2019-2022, Mo Zhou <lumin@debian.org> (From rocm-cmake)
  2026, Christian Bayle <bayle@debian.org>
+ 2025 Tom Rix <Tom.Rix@amd.com> (From llvm-toolchain-rocm)
+ 2025 Andreas Hasenack <andreas.hasenack@canonical.com> (From llvm-toolchain-rocm)
+ 2025-2026 Talha Can Havadar <talha.can.havadar@canonical.com> (From llvm-toolchain-rocm)
+ 2026 Fedora Project Authors
 License: Expat
 Comment:
  This file was also reusing copyright file from
-  rocm-rccl / rocm-hipamd (clr/rocm-hip/rocm-hipamd)
+  rocm-rccl / rocm-hipamd (clr/rocm-hip/rocm-hipamd) / llvm-toolchain-rocm
+ debian/rules is partly derivated from this fedora project
+ https://src.fedoraproject.org/rpms/rocm-compilersupport
 
 License: Expat
  Permission is hereby granted, free of charge, to any person obtaining a copy

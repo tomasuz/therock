@@ -1,4 +1,4 @@
 usr/include/CL
-usr/lib/opencl/libamdocl64.so
-usr/lib/libcltrace.so
-usr/lib/libOpenCL.so
+usr/lib/opencl/libamdocl64.so usr/lib/${DEB_HOST_MULTIARCH}/opencl/
+usr/lib/libcltrace.so usr/lib/${DEB_HOST_MULTIARCH}/
+usr/lib/libOpenCL.so usr/lib/${DEB_HOST_MULTIARCH}/
