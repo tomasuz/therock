@@ -1,2 +1,0 @@
-# False positive, this is not documentation
-librocprofiler-register-dev: package-contains-documentation-outside-usr-share-doc
