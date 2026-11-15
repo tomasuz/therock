@@ -1,0 +1,2 @@
+usr/lib/rocm/llvm/include/lld
+usr/lib/rocm/llvm/lib/cmake/lld/*.cmake

@@ -1,0 +1,2 @@
+# the ROCm packages are expected to use libraries from /usr/lib/rocm/llvm/lib
+hipcc-X.Y: custom-library-search-path

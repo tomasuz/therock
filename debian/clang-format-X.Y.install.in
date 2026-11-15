@@ -1,0 +1,8 @@
+usr/lib/rocm/llvm/bin/clang-format
+usr/lib/rocm/llvm/bin/git-clang-format
+usr/lib/rocm/llvm/bin/clang-format
+usr/lib/rocm/llvm/bin/git-clang-format
+usr/lib/rocm/llvm/share/clang/clang-format-diff.py
+usr/lib/rocm/llvm/share/clang/clang-format.py
+usr/lib/rocm/llvm/share/clang/clang-format.el
+usr/lib/rocm/llvm/share/clang/clang-format-sublime.py

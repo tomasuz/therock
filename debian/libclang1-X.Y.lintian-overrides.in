@@ -1,0 +1,3 @@
+# the ROCm packages are expected to use libraries from /usr/lib/rocm/llvm/lib
+libclang1-X.Y: custom-library-search-path
+libclang1-X.Y: package-has-unnecessary-activation-of-ldconfig-trigger

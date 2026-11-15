@@ -1,0 +1,6 @@
+#usr/lib/rocm/llvm/lib/liblld-@LLVM_VERSION@.so.1 /usr/lib/rocm/llvm/lib/@DEB_HOST_MULTIARCH@/
+usr/lib/rocm/llvm/lib/liblldELF.a
+usr/lib/rocm/llvm/lib/liblldMachO.a
+usr/lib/rocm/llvm/lib/liblldCOFF.a
+usr/lib/rocm/llvm/lib/liblldMinGW.a
+usr/lib/rocm/llvm/lib/liblldCommon.a
