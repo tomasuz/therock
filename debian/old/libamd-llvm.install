@@ -1,0 +1,42 @@
+# TO REWORK
+usr/lib/llvm/lib usr/lib/${DEB_HOST_MULTIARCH}/llvm/
+usr/lib/llvm/share usr/lib/${DEB_HOST_MULTIARCH}/llvm/
+usr/lib/llvm/bin usr/lib/${DEB_HOST_MULTIARCH}/llvm/
+usr/lib/llvm/include usr/lib/${DEB_HOST_MULTIARCH}/llvm/
+usr/lib/llvm/amdgcn usr/lib/${DEB_HOST_MULTIARCH}/llvm/
+usr/bin/amdllvm
+usr/bin/rocm_agent_enumerator
+usr/bin/rocminfo
+#
+usr/amdgcn usr/lib/${DEB_HOST_MULTIARCH}/amdgcn
+usr/llvm usr/lib/${DEB_HOST_MULTIARCH}/llvm
+usr/lib/cmake/clang/ClangConfig.cmake
+usr/lib/cmake/clang/ClangConfigVersion.cmake
+usr/bin/amdclang
+usr/bin/amdclang++
+usr/bin/amdclang-cl
+usr/bin/amdclang-cpp
+usr/bin/amdflang
+usr/bin/amdlld
+usr/bin/offload-arch
+usr/lib/cmake/AMDDeviceLibs/AMDDeviceLibsConfig.cmake
+usr/lib/cmake/lld/LLDConfig.cmake
+usr/lib/cmake/lld/LLDConfigVersion.cmake
+usr/lib/cmake/llvm/LLVMConfig.cmake
+usr/lib/cmake/llvm/LLVMConfigVersion.cmake
+usr/.info/version usr/lib/llvm/.info/version
+#
+usr/include/rocm_kpack/kpack.h
+usr/include/rocm_kpack/kpack_export.h
+usr/include/rocm_kpack/kpack_types.h
+usr/lib/cmake/rocm-kpack/rocm-kpack-config-version.cmake
+usr/lib/cmake/rocm-kpack/rocm-kpack-config.cmake
+usr/lib/cmake/rocm-kpack/rocm-kpack-targets-release.cmake
+usr/lib/cmake/rocm-kpack/rocm-kpack-targets.cmake
+usr/lib/librocm_kpack.so usr/lib/${DEB_HOST_MULTIARCH}/
+usr/lib/librocm_kpack.so.0 usr/lib/${DEB_HOST_MULTIARCH}/
+usr/lib/librocm_kpack.so.0.1.0 usr/lib/${DEB_HOST_MULTIARCH}/
+#
+usr/share/doc/amd_comgr/README.md
+usr/share/doc/hipcc/README.md
+#
