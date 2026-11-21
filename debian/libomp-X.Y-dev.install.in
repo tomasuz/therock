@@ -1,3 +1,0 @@
-usr/lib/rocm/llvm/lib/clang/@LLVM_VERSION@/include/omp.h
-usr/lib/rocm/llvm/lib/clang/@LLVM_VERSION@/include/ompx.h
-usr/lib/rocm/llvm/lib/cmake/openmp/

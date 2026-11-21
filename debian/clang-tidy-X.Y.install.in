@@ -1,4 +1,0 @@
-usr/lib/rocm/llvm/bin/clang-tidy
-usr/lib/rocm/llvm/bin/run-clang-tidy
-usr/lib/rocm/llvm/share/clang/clang-tidy-diff.py
-

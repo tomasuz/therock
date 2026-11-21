@@ -1,4 +1,0 @@
-usr/lib/libhiprtc.so.* usr/lib/${DEB_HOST_MULTIARCH}/
-/usr/bin/hipcc_cmake_linker_helper
-/usr/bin/hipdemangleatp
-/usr/bin/hrr-playback

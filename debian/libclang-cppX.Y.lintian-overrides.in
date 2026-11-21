@@ -1,3 +1,0 @@
-# the ROCm packages are expected to use libraries from /usr/lib/rocm/llvm/lib
-libclang-cppX.Y: custom-library-search-path
-libclang-cppX.Y: package-has-unnecessary-activation-of-ldconfig-trigger

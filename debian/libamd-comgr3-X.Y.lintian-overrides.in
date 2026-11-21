@@ -1,6 +1,0 @@
-# the ROCm packages are expected to use libraries from /usr/lib/rocm/llvm/lib
-libamd-comgr3-X.Y: custom-library-search-path
-
-# bin:libamd-comgr3 comes from src:rocm-llvm, and bin:libamd-comgr3-rocm conflicts
-# with it, and has the same soname
-libamd-comgr3-X.Y: package-name-doesnt-match-sonames libamd-comgr3

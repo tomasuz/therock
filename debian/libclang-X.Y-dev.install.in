@@ -1,9 +1,0 @@
-#!/usr/bin/dh-exec
-
-usr/lib/rocm/llvm/include/clang
-usr/lib/rocm/llvm/include/clang-c
-usr/lib/rocm/llvm/include/clang-tidy
-usr/lib/rocm/llvm/lib/libclang.so
-
-
-

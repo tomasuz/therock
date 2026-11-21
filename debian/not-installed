@@ -1,33 +1,12 @@
-#
-# therock
-#
-# extra license files
-usr/share/doc/rocm-cmake/LICENSE
-usr/share/doc/rocm-smi-lib/copyright
-usr/share/doc/rocm-smi-lib/LICENSE.md
-usr/share/doc/half/LICENSE.txt
-usr/share/doc/rocprofiler-register/LICENSE.md
-usr/lib/llvm/include/llvm/Support/LICENSE.TXT
-usr/share/doc/amd_comgr/LICENSE.txt.gz
-usr/share/doc/hip-asan/LICENSE.md
-usr/share/doc/hip/LICENSE.md
-usr/share/doc/hipcc/LICENSE.txt
-usr/share/doc/hipcc/copyright
-usr/share/doc/opencl-asan/LICENSE.md
-usr/share/doc/opencl/LICENSE.md
-usr/share/doc/rocminfo/License.txt
-usr/share/doc/rocr/LICENSE.md
-usr/share/doc/amd_comgr/LICENSE.txt
-usr/share/doc/hip-asan/LICENSE.md
-usr/share/doc/hip/LICENSE.md
-usr/share/doc/hipcc/LICENSE.txt
-usr/share/doc/opencl-asan/LICENSE.md
-usr/share/doc/opencl/LICENSE.md
-usr/share/doc/rocminfo/License.txt
-usr/share/doc/rocminfo/copyright
-usr/share/doc/rocr/LICENSE.md
-usr/share/doc/rocr/copyright
-# extra changelogs
-usr/share/doc/rocminfo/changelog.Debian.gz
-usr/share/doc/rocr/changelog.Debian.gz
-usr/share/doc/hipcc/changelog.Debian.gz
+usr/lib/rocm/core-10.1/lib/llvm/include/llvm/Support/LICENSE.TXT
+usr/lib/rocm/core-10.1/share/doc/amd_comgr/LICENSE.txt
+usr/lib/rocm/core-10.1/share/doc/half/LICENSE.txt
+usr/lib/rocm/core-10.1/share/doc/hip-asan/LICENSE.md
+usr/lib/rocm/core-10.1/share/doc/hip/LICENSE.md
+usr/lib/rocm/core-10.1/share/doc/hipcc/LICENSE.txt
+usr/lib/rocm/core-10.1/share/doc/opencl-asan/LICENSE.md
+usr/lib/rocm/core-10.1/share/doc/opencl/LICENSE.md
+usr/lib/rocm/core-10.1/share/doc/rocm-cmake/LICENSE
+usr/lib/rocm/core-10.1/share/doc/rocminfo/License.txt
+usr/lib/rocm/core-10.1/share/doc/rocprofiler-register/LICENSE.md
+usr/lib/rocm/core-10.1/share/doc/rocr/LICENSE.md

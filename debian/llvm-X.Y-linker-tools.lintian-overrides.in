@@ -1,2 +1,0 @@
-# the ROCm packages are expected to use libraries from /usr/lib/rocm/llvm/lib
-llvm-X.Y-linker-tools: custom-library-search-path

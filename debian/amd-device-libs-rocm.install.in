@@ -1,3 +1,0 @@
-usr/lib/*/llvm/lib/clang/@LLVM_VERSION@/amdgcn
-usr/lib/*/cmake/AMDDeviceLibs/AMDDeviceLibsConfig.cmake
-usr/share/doc/rocm-device-libs/LICENSE.TXT

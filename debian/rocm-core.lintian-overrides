@@ -1,0 +1,12 @@
+rocm-core: no-code-sections [usr/lib/rocm/core-10.1/lib/llvm/lib/amdgcn-amd-amdhsa/libc++.a]
+rocm-core: no-code-sections [usr/lib/rocm/core-10.1/lib/llvm/lib/amdgcn-amd-amdhsa/libc++abi.a]
+rocm-core: no-code-sections [usr/lib/rocm/core-10.1/lib/llvm/lib/amdgcn-amd-amdhsa/libc++experimental.a]
+rocm-core: no-code-sections [usr/lib/rocm/core-10.1/lib/llvm/lib/amdgcn-amd-amdhsa/libc.a]
+rocm-core: no-code-sections [usr/lib/rocm/core-10.1/lib/llvm/lib/amdgcn-amd-amdhsa/libm.a]
+rocm-core: no-code-sections [usr/lib/rocm/core-10.1/lib/llvm/lib/amdgcn-amd-amdhsa/libompdevice.a]
+rocm-core: no-code-sections [usr/lib/rocm/core-10.1/lib/llvm/lib/clang/24/lib/amdgcn-amd-amdhsa/libclang_rt.builtins.a]
+rocm-core: no-code-sections [usr/lib/rocm/core-10.1/lib/llvm/lib/clang/24/lib/amdgcn-amd-amdhsa/libclang_rt.profile.a]
+rocm-core: no-code-sections [usr/lib/rocm/core-10.1/lib/llvm/lib/clang/24/lib/amdgcn-amd-amdhsa/libflang_rt.openmp.a]
+rocm-core: no-code-sections [usr/lib/rocm/core-10.1/lib/llvm/lib/clang/24/lib/amdgcn-amd-amdhsa/libflang_rt.runtime.a]
+rocm-core: package-has-unnecessary-activation-of-ldconfig-trigger
+rocm-core: script-not-executable [usr/lib/rocm/core-10.1/share/rocprofiler-register/setup-env.sh]

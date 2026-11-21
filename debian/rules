@@ -20,11 +20,16 @@ include /usr/share/dpkg/architecture.mk
 ## Needed for compilers
 export DEB_BUILD_MAINT_OPTIONS = hardening=-branch,-stackclash,-stackprotectorstrong,-stackprotector reproducible=-fixfilepath,-fixdebugpath
 
-LLVM_VERSION           := 23
-LLVM_VERSION_FULL      := 23.0.0
+LLVM_VERSION           := 24
+LLVM_VERSION_FULL      := 24.0.0
 LLVM_VERSION_MINOR     := 0
 LLVM_VERSION_SUFFIX    := rocm10.1
 LLVM_VERSION_SNAPSHOT  := 0
+#bundle_prefix   := /usr/lib/rocm/llvm
+#bundle_prefix   := /usr/lib/rocm
+bundle_prefix   := /usr/lib/rocm/core-10.1
+projects_to_build      := "clang;clang-tools-extra;lld"
+runtimes_to_build      := "compiler-rt;openmp"
 
 CMAKE_FLAGS_THEROCK_DISABLE = \
   -DTHEROCK_ENABLE_ALL=OFF \
@@ -53,8 +58,25 @@ THEROCK_AMDGPU_FAMILIES=dgpu-all
 #  -DROCM_INSTALL_LIBDIR=lib/$(DEB_HOST_MULTIARCH) \
 #  -DCMAKE_INSTALL_LIBDIR=lib/$(DEB_HOST_MULTIARCH) \
 #
+#  -DCMAKE_INSTALL_PREFIX=$(CMAKE_INSTALL_PREFIX)
+#  -DTHEROCK_INSTALL_DIR=$(bundle_prefix)
+#  -DTHEROCK_PREFIX_DIR=$(THEROCK_PREFIX_DIR)
+#
+#  -DCMAKE_INSTALL_PREFIX=$(bundle_prefix) \
+#  -DCMAKE_INSTALL_RPATH=$(bundle_prefix)/lib \
+#  -DCMAKE_INSTALL_LIBDIR=lib \
+#  -DCMAKE_SKIP_INSTALL_RPATH=OFF \
+#  -DCLANG_DEFAULT_LINKER=lld \
+#  -DLLVM_ENABLE_LLD=ON \
+#  -DLLVM_TOOL_COMPILER_RT_BUILD=ON \
+#  -DLLVM_TOOL_LIBCXXABI_BUILD=OFF \
+#  -DLLVM_TOOL_LIBCXX_BUILD=OFF \
+#  -DLLVM_ENABLE_PROJECTS=$(projects_to_build) \
+#  -DLLVM_ENABLE_RUNTIMES=$(runtimes_to_build) \
 
 CMAKE_FLAGS = \
+  -DCMAKE_INSTALL_PREFIX=$(bundle_prefix) \
+  -DCMAKE_INSTALL_RPATH=$(bundle_prefix)/lib \
   -DCMAKE_BUILD_TYPE=Release \
   -DTHEROCK_VERBOSE=ON \
   -DTHEROCK_ENABLE_ALL=OFF \
@@ -143,20 +165,19 @@ override_dh_auto_configure:
 		rocm-systems/projects/rocprofiler-register/cmake/rocprofiler_register_options.cmake
 	# Fix libelf (fixed in main current version)
 	cp debian/pre_hook_ROCR-Runtime.cmake core/
-	# Generate Install files as initially done in https://salsa.debian.org/rocm-team/llvm-toolchain-rocm
-	@echo "[SECTION START] generating install files"
-	for f in debian/*.in; do \
-		f2=$$(echo $$f | sed 's/\.in$$//' | sed -r 's/-?X\.Y/-rocm/' ); \
-		echo "$$f => $$f2"; \
-		sed -e "s|@LLVM_EPOCH@|$(LLVM_EPOCH)|g" \
-			-e "s|@LLVM_VERSION_FULL@|$(LLVM_VERSION_FULL)|g" \
-			-e "s|@LLVM_VERSION_MINOR@|$(LLVM_VERSION_MINOR)|g" \
-			-e "s|@LLVM_VERSION@|$(LLVM_VERSION)|g" \
-			-e "s|@LLVM_VERSION_SUFFIX@|$(LLVM_VERSION_SUFFIX)|g" \
-			-e "s|-\?X\.Y|-rocm|g" \
-		$$f > $$f2; \
-        done
+	# Set compiler install path
+	#perl -pi -e 's:lib/llvm:lib/rocm:g' compiler/CMakeLists.txt
+	#perl -pi -e 's:lib/llvm:lib/rocm:g' cmake/therock_subproject.cmake
+	#perl -pi -e 's:lib/llvm:lib/rocm:g' cmake/therock_artifacts.cmake
+	#perl -pi -e 's:lib/llvm:lib/rocm:g' cmake/therock_subproject_dep_provider.cmake
+	# Build dir is in a different place because of new install path
+	#perl -pi -e 's:build":../build":' compiler--amd-llvm/amd/comgr/src/hotswap/loader/CMakeLists.txt
 	dh_auto_configure -- $(CMAKE_FLAGS)
+
+
+#override_dh_auto_install:
+#	./debian/rocanalyse.sh obj-$(DEB_HOST_GNU_TYPE)/artifacts/
+#	dh_auto_install -O--buildsystem=cmake\+ninja
 
 override_dh_auto_test:
 	:
@@ -170,7 +191,7 @@ override_dh_dwz:
 	#dh_dwz -X.hsaco -X.co
 
 override_dh_strip:
-	dh_strip -X.hsaco
+	dh_strip -Xamdgcn-amd-amdhsa/*.a -X.hsaco
 
 #override_dh_shlibdeps:
 #	dh_shlibdeps -l/usr/lib/llvm/lib -l/usr/lib/$(DEB_HOST_MULTIARCH)

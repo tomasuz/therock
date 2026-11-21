@@ -1,3 +1,0 @@
-#!/usr/bin/dh-exec
-
-usr/lib/rocm/llvm/lib/clang/@LLVM_VERSION@*/lib/*/*clang_rt*
