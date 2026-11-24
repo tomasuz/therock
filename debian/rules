@@ -19,6 +19,7 @@ include /usr/share/dpkg/architecture.mk
 # see man dpkg-buildflags 
 ## Needed for compilers
 export DEB_BUILD_MAINT_OPTIONS = hardening=-branch,-stackclash,-stackprotectorstrong,-stackprotector reproducible=-fixfilepath,-fixdebugpath
+export DEB_BUILD_OPTIONS=noautodbgsym
 
 LLVM_VERSION           := 24
 LLVM_VERSION_FULL      := 24.0.0
