@@ -30,7 +30,7 @@ runs:
 
     - name: Configure AWS Credentials
       if: ${{ always() && steps.iam.outputs.iam_role != '' }}
-      uses: aws-actions/configure-aws-credentials@e6de054238d6b7531b4efff3b6587d9aade6a06c # v6.2.3
+      uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
       with:
         aws-region: ${{ steps.iam.outputs.aws_region }}
         role-to-assume: ${{ steps.iam.outputs.iam_role }}
